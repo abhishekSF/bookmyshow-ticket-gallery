@@ -21,18 +21,18 @@ Headless 360 and standard REST sit behind one upsert interface keyed on Booking_
 3. Deterministic parse. Booking ID, movie title, cinema, date and time, seats, amount, currency. Sets complete and missing_fields. No Ollama.
 4. Ollama enrichment. Cinema name, city, blurb only. llama3.1:8b or qwen2.5:7b-instruct, temperature 0, strict JSON, validate then merge. Discard on failure. Ollama does not touch factual fields. Period.
 5. TMDb posters. Lookup by title. Miss: dark gradient plus film icon.
-6. Export to private tickets.json. Incomplete also in review.json. A separate export-gallery step writes public gallery.json.
+6. Export to private tickets.json. Incomplete also in review.json. A separate export-gallery step writes public gallery.json, with past shows only. A show is public from the day after its date, India time. Dates that cannot be shown to be past are held back.
 7. Salesforce dry-run. Payload plus create, update, skip counts. No write.
 8. Salesforce upsert. Complete records, --confirm only. Headless 360 PATCH by Booking_Id__c. REST fallback. No local sync file.
 9. Optional Tableau from a stripped CSV: movies per year or month, top cinemas.
 
 ## Record contract
 
-tickets.json fields: booking_id, movie_title, cinema_raw, cinema_name, city, show_date_raw, show_date_iso, seats[], seat_display, quantity, amount, currency, poster_url, poster_source, blurb, source_message_id, complete, missing_fields[].
+tickets.json fields: booking_id, movie_title, cinema_raw, cinema_name, city, show_date_raw, show_date_iso, seats[], seat_display, quantity, amount, currency, poster_url, poster_source, blurb, source_message_id, received_at, complete, missing_fields[].
 
 Example. booking_id BMS123456789. movie_title Dune: Part Two. cinema_raw "PVR Forum Mall, Koramangala, Bengaluru". cinema_name "PVR Forum Mall". city Bengaluru. show_date_raw "Sat, 15 Mar, 7:30 PM". show_date_iso "2026-03-15T19:30:00+05:30". seats ["G12", "G13"]. amount 980. currency INR. poster_source tmdb. complete true.
 
-When set, show_date_iso must include +05:30. Dropping the offset is a bug. Date, time, and a clearly Indian venue or city convert to ISO 8601 with +05:30. Missing year or any other partial date: show_date_raw only, show_date_iso null. Do not infer year from Gmail received time. Salesforce always gets Show_Date_Text__c. Leave Show_Date__c empty rather than guess.
+When set, show_date_iso must include +05:30. Dropping the offset is a bug. Date, time, and a clearly Indian venue or city convert to ISO 8601 with +05:30. Missing year or any other partial date: show_date_raw only, show_date_iso null. Do not infer year from Gmail received time. received_at only helps export-gallery decide whether a show with no year is past. Salesforce always gets Show_Date_Text__c. Leave Show_Date__c empty rather than guess.
 
 Missing booking ID becomes BMS_MISSING_<source_message_id>, complete false. Complete means booking_id, movie_title, and show_date_raw. Seats, amount, and currency may be absent. Incomplete stays in tickets.json and review.json. --confirm does not override complete: false. Category is always Movie.
 

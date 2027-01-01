@@ -1,7 +1,7 @@
 """
 Optional Tableau CSV. Tableau Public is public, so the CSV follows the gallery's
-privacy rules: no booking IDs, seats, message IDs, show times, prices, or ticket
-counts.
+privacy rules: past shows only, and no booking IDs, seats, message IDs, show
+times, prices, or ticket counts.
 """
 
 from __future__ import annotations
@@ -17,7 +17,12 @@ from salesforce_write import load_tickets
 SHARED = Path(__file__).resolve().parent.parent / "shared-config"
 sys.path.insert(0, str(SHARED))
 
-from public_tickets import public_record, safe_text  # noqa: E402
+from public_tickets import (  # noqa: E402
+    india_today,
+    public_record,
+    safe_text,
+    split_by_release,
+)
 
 COLUMNS = (
     "movie_title",
@@ -52,7 +57,9 @@ def export_csv(
     tickets_path: Path,
     output_path: Path = TABLEAU_CSV_PATH,
 ) -> Path:
-    rows = strip_for_tableau(load_tickets(tickets_path))
+    release = split_by_release(load_tickets(tickets_path), india_today())
+    print(f"{release.held_back()}.")
+    rows = strip_for_tableau(release.past)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS)

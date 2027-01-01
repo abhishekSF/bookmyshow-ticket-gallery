@@ -6,16 +6,18 @@ import csv
 import json
 import shutil
 import subprocess
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pytest
 
 import config
 import main_scraper
+import public_tickets
 import salesforce_write
 import tableau_export
 from config import DATA_DIR, GALLERY_PATH, REPO_ROOT, Settings
-from public_tickets import public_record, withheld_fields
+from public_tickets import public_record, split_by_release, withheld_fields
 from scraper import parse_email
 
 SAMPLE = Path(__file__).parent / "fixtures" / "sample_tickets.json"
@@ -217,6 +219,116 @@ def test_parsed_email_record_is_stripped():
     }
 
 
+# Only past shows are public
+
+TODAY = date(2027, 1, 2)
+
+
+def _held(ticket):
+    release = split_by_release([ticket], TODAY)
+    return len(release.past), release.upcoming, release.unproven
+
+
+@pytest.mark.parametrize(
+    "iso, expected",
+    [
+        ("2027-01-01T23:30:00+05:30", (1, 0, 0)),  # yesterday
+        ("2027-01-02T00:05:00+05:30", (0, 1, 0)),  # today, already started
+        ("2027-01-02T21:00:00+05:30", (0, 1, 0)),  # today
+        ("2027-01-03T09:00:00+05:30", (0, 1, 0)),  # tomorrow
+    ],
+)
+def test_show_is_public_from_the_day_after(iso, expected):
+    assert _held(_ticket(show_date_iso=iso)) == expected
+    raw_only = datetime.fromisoformat(iso).strftime("%d %b %Y")
+    assert _held(_ticket(show_date_iso=None, show_date_raw=raw_only)) == expected
+
+
+@pytest.mark.parametrize(
+    "raw, received_at, expected",
+    [
+        ("01 Jan, 6:00 PM", None, (0, 0, 1)),
+        ("01 Jan, 6:00 PM", "not a date", (0, 0, 1)),
+        ("01 Jan, 6:00 PM", "2026-12-30T10:00:00+05:30", (1, 0, 0)),  # yesterday
+        ("02 Jan, 6:00 PM", "2026-12-30T10:00:00+05:30", (0, 0, 1)),  # today
+        ("03 Jan, 6:00 PM", "2026-12-30T10:00:00+05:30", (0, 0, 1)),  # tomorrow
+        ("14 Feb, 6:00 PM", "2025-02-14T10:00:00+05:30", (1, 0, 0)),  # booked same day
+        ("14 Feb, 6:00 PM", "2026-02-20T10:00:00+05:30", (0, 0, 1)),  # could be 2027
+        ("29 Feb, 6:00 PM", "2024-02-20T10:00:00+05:30", (1, 0, 0)),
+        ("29 Feb, 6:00 PM", "2025-02-20T10:00:00+05:30", (0, 0, 1)),
+        ("7:30 PM", "2020-01-01T10:00:00+05:30", (0, 0, 1)),  # no day at all
+        (None, None, (0, 0, 1)),
+    ],
+)
+def test_unknown_year_needs_proof_that_the_show_is_past(raw, received_at, expected):
+    ticket = _ticket(show_date_iso=None, show_date_raw=raw, received_at=received_at)
+    assert _held(ticket) == expected
+
+
+def test_received_date_never_becomes_the_public_year():
+    ticket = _ticket(
+        show_date_iso=None,
+        show_date_raw="14 Feb, 6:00 PM",
+        received_at="2025-02-10T10:00:00+05:30",
+    )
+    assert public_record(ticket)["date"] == "14 Feb"
+
+
+def test_today_follows_india_not_the_machine_clock(monkeypatch):
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2027, 1, 1, 19, 0, tzinfo=timezone.utc).astimezone(tz)
+
+    monkeypatch.setattr(public_tickets, "datetime", Clock)
+    assert public_tickets.india_today() == date(2027, 1, 2)
+
+
+@pytest.mark.parametrize(
+    "show, iso",
+    [
+        ("03/05/2026, 7:30 PM", "2026-05-03T19:30:00+05:30"),  # 3 May, not 5 March
+        ("2026-03-05, 7:30 PM", "2026-03-05T19:30:00+05:30"),
+        ("May 2026, 7:30 PM", None),  # no day, so not 1 May
+    ],
+)
+def test_parser_does_not_move_a_show_earlier(show, iso):
+    ticket = parse_email(
+        {
+            "id": "m1",
+            "internal_date": "1772300000000",
+            "html": f"<p>Movie: Jawan</p><p>Cinema: PVR Powai, Mumbai</p><p>Date: {show}</p>",
+        }
+    )
+    assert ticket["show_date_iso"] == iso
+    assert ticket["received_at"] == "2026-02-28T23:03:20+05:30"
+
+
+def test_export_gallery_leaves_out_held_shows_and_reports_them(monkeypatch, tmp_path, capsys):
+    private = _isolate(monkeypatch, tmp_path, [])
+    monkeypatch.setattr(main_scraper, "india_today", lambda: TODAY)
+    private.parent.mkdir()
+    private.write_text(
+        json.dumps(
+            [
+                _ticket(movie_title="Yesterday", show_date_iso="2027-01-01T19:30:00+05:30"),
+                _ticket(movie_title="Today", show_date_iso="2027-01-02T19:30:00+05:30"),
+                _ticket(movie_title="Tomorrow", show_date_iso="2027-01-03T19:30:00+05:30"),
+                _ticket(movie_title="No year", show_date_iso=None, show_date_raw="14 Feb"),
+            ]
+        )
+    )
+    main_scraper.main(["export-gallery"])
+    rows = json.loads((tmp_path / "gallery.json").read_text())
+    assert [row["title"] for row in rows] == ["Yesterday"]
+    out = capsys.readouterr().out
+    assert (
+        "Published 1 past show(s). Held back 3: 2 dated today or later, "
+        "1 with a date that cannot be shown to be past."
+    ) in out
+    assert "Tomorrow" not in out
+
+
 # Private output
 
 
@@ -316,8 +428,8 @@ def test_full_records_reach_salesforce_and_only_public_ones_reach_the_gallery(
 
 
 def test_committed_gallery_file_is_the_public_view_of_the_sample():
-    sample = json.loads(SAMPLE.read_text())
-    assert json.loads(GALLERY_PATH.read_text()) == [public_record(t) for t in sample]
+    release = split_by_release(json.loads(SAMPLE.read_text()), TODAY)
+    assert json.loads(GALLERY_PATH.read_text()) == [public_record(t) for t in release.past]
 
 
 def test_gallery_file_is_the_only_data_file_the_app_serves():
@@ -325,15 +437,27 @@ def test_gallery_file_is_the_only_data_file_the_app_serves():
     assert names == {"gallery.json"}
 
 
-def test_tableau_csv_follows_the_same_rules(tmp_path):
+def test_tableau_csv_follows_the_same_rules(monkeypatch, tmp_path):
+    monkeypatch.setattr(tableau_export, "india_today", lambda: TODAY)
     source = tmp_path / "tickets.json"
     source.write_text(
-        json.dumps([_ticket(), _ticket(city="Seats G12", show_date_iso=None,
-                                       show_date_raw="20 Feb, 7:30 PM")])
+        json.dumps(
+            [
+                _ticket(),
+                _ticket(
+                    city="Seats G12",
+                    show_date_iso=None,
+                    show_date_raw="20 Feb, 7:30 PM",
+                    received_at="2025-02-18T10:00:00+05:30",
+                ),
+                _ticket(show_date_iso="2027-01-02T19:30:00+05:30"),
+            ]
+        )
     )
     output = tableau_export.export_csv(source, tmp_path / "tableau.csv")
     with output.open(encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
+    assert len(rows) == 2
     assert rows[0] == {
         "movie_title": "Dune: Part Two",
         "cinema_name": "PVR Forum Mall",

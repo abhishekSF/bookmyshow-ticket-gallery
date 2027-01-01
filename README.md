@@ -1,6 +1,6 @@
 # Theatre gallery + Headless 360
 
-Movie confirmation emails from one Gmail mailbox become a private `tickets.json`. The Salesforce adapter writes `Ticket__c` from that file. The React gallery reads `gallery.json`, a public copy with approved fields only.
+Movie confirmation emails from one Gmail mailbox become a private `tickets.json`. The Salesforce adapter writes `Ticket__c` from that file. The React gallery reads `gallery.json`, a public copy with past shows and approved fields only.
 
 Spec: [`plan.md`](plan.md).
 
@@ -11,7 +11,7 @@ Spec: [`plan.md`](plan.md).
 - `shared-config/ticket_helpers.py` — record shape, IST dates, Salesforce payload
 - `shared-config/public_tickets.py` — the allow-list for public fields
 - `python-scraper/data/tickets.json` — full private records, gitignored
-- `react-app/public/gallery.json` — public fields only, committed
+- `react-app/public/gallery.json` — past shows, public fields only, committed
 - `python-scraper/tests/fixtures/sample_tickets.json` — made-up full records for tests and demos
 
 ## Setup
@@ -51,7 +51,16 @@ If your `.env` still has `TICKETS_JSON=../react-app/public/tickets.json`, change
 
 ## What the gallery publishes
 
-`react-app/public/gallery.json` is committed to a public repo and loaded by the browser. `export-gallery` writes these fields and nothing else:
+`react-app/public/gallery.json` is committed to a public repo and loaded by the browser. Publishing an upcoming visit would show where you are going to be, so `export-gallery` only includes past shows. A show can appear from the day after its date, in India time. Nothing updates by itself: run `export-gallery` again to add shows that have since passed.
+
+The command prints how many shows it held back, in two groups:
+
+- **Dated today or later.**
+- **With a date that cannot be shown to be past.** This covers tickets with no readable date, and some with no year. For a date with no year, it takes the first such day on or after the email arrived (`received_at`) and publishes the show only once that day is past. The gallery still shows the year as unknown.
+
+Tickets parsed before `received_at` existed do not have it. Run `parse` and the later stages again to fill it in from the stored raw mail.
+
+For the shows it does publish, `export-gallery` writes these fields and nothing else:
 
 | Public field | Comes from |
 | --- | --- |
@@ -69,7 +78,7 @@ A public field is also left empty when its text looks private, for example a tit
 
 The parser does not produce `auditorium`, `format`, `row_zone`, the verdicts, `evidence_status` or `source_type` yet. They stay `null`; nothing guesses them from the seat or email.
 
-To rebuild the sample gallery: `python main_scraper.py export-gallery --tickets tests/fixtures/sample_tickets.json`.
+To rebuild the sample gallery: `python main_scraper.py export-gallery --tickets tests/fixtures/sample_tickets.json`. It publishes three of the four samples. 3 Idiots has no year and no received date, so it is held back.
 
 ## Run the gallery
 
@@ -115,7 +124,7 @@ Would skip:          2
 python main_scraper.py tableau
 ```
 
-Writes `python-scraper/data/tableau.csv` for Tableau Public. It follows the gallery's rules, plus city: no booking IDs, seats, message IDs, show times, prices or ticket counts.
+Writes `python-scraper/data/tableau.csv` for Tableau Public. It follows the gallery's rules, plus city: past shows only, and no booking IDs, seats, message IDs, show times, prices or ticket counts.
 
 ## Tests
 
@@ -124,7 +133,7 @@ cd python-scraper
 pytest tests -q
 ```
 
-The lock tests prove: ISO includes `+05:30`, a dateless year is not filled from Gmail received time, and `--confirm` refuses `complete: false`. The public export tests prove that unknown fields cannot reach `gallery.json` and that full records only go to private paths.
+The lock tests prove: ISO includes `+05:30`, a dateless year is not filled from Gmail received time, and `--confirm` refuses `complete: false`. The public export tests prove that unknown fields and shows dated today or later cannot reach `gallery.json`, and that full records only go to private paths.
 
 ## Secrets
 

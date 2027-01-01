@@ -36,7 +36,12 @@ from tableau_export import export_csv
 SHARED = Path(__file__).resolve().parent.parent / "shared-config"
 sys.path.insert(0, str(SHARED))
 
-from public_tickets import public_record, withheld_fields  # noqa: E402
+from public_tickets import (  # noqa: E402
+    india_today,
+    public_record,
+    split_by_release,
+    withheld_fields,
+)
 from ticket_helpers import finalize_ticket, merge_ollama_enrichment  # noqa: E402
 
 
@@ -162,11 +167,12 @@ def cmd_export_gallery(args: argparse.Namespace) -> None:
     output_path = Path(args.output) if args.output else GALLERY_PATH
     if output_path.resolve() == tickets_path.resolve():
         raise SystemExit("--output is the full ticket file; pick another path.")
-    tickets = load_tickets(tickets_path)
-    for position, ticket in enumerate(tickets, start=1):
+    release = split_by_release(load_tickets(tickets_path), india_today())
+    for position, ticket in enumerate(release.past, start=1):
         for name in withheld_fields(ticket):
-            print(f"Ticket {position}: left {name} empty; its value did not pass the public check")
-    _write_json(output_path, [public_record(ticket) for ticket in tickets])
+            print(f"Card {position}: left {name} empty; its value did not pass the public check")
+    _write_json(output_path, [public_record(ticket) for ticket in release.past])
+    print(f"Published {len(release.past)} past show(s). {release.held_back()}.")
 
 
 def cmd_dry_run(args: argparse.Namespace) -> None:
@@ -219,7 +225,7 @@ def build_parser() -> argparse.ArgumentParser:
     exp.add_argument("--tickets", help="Path to tickets.json")
     exp.add_argument("--review", help="Path to review.json")
     gallery = sub.add_parser(
-        "export-gallery", help="Write the public gallery.json from allow-listed fields"
+        "export-gallery", help="Write public gallery.json: past shows, allow-listed fields"
     )
     gallery.add_argument("--tickets", help="Path to the private tickets.json")
     gallery.add_argument("--output", help="Path to the public gallery.json")
