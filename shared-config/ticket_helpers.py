@@ -10,10 +10,11 @@ Three locks:
 from __future__ import annotations
 
 import re
-from datetime import datetime
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 IST_OFFSET = "+05:30"
+IST = timezone(timedelta(hours=5, minutes=30))
 CATEGORY_MOVIE = "Movie"
 MISSING_BOOKING_PREFIX = "BMS_MISSING_"
 
@@ -34,6 +35,7 @@ TICKET_FIELDS = (
     "poster_source",
     "blurb",
     "source_message_id",
+    "received_at",
     "complete",
     "missing_fields",
 )
@@ -109,6 +111,7 @@ def empty_ticket(source_message_id: Optional[str] = None) -> Dict[str, Any]:
         "poster_source": None,
         "blurb": None,
         "source_message_id": source_message_id,
+        "received_at": None,
         "complete": False,
         "missing_fields": [],
     }
@@ -193,6 +196,7 @@ def clearly_indian_venue(cinema_raw: Optional[str], city: Optional[str] = None) 
 
 
 _YEAR_RE = re.compile(r"\b(20\d{2})\b")
+_NUMERIC_DAY_FIRST_RE = re.compile(r"\b\d{1,2}[/.-]\d{1,2}[/.-]20\d{2}\b")
 _TIME_RE = re.compile(
     r"\b(\d{1,2})(?::(\d{2}))?\s*([AaPp][Mm])\b|\b([01]?\d|2[0-3]):([0-5]\d)\b"
 )
@@ -238,13 +242,19 @@ def parse_show_date_iso(
     year_in_raw = int(_YEAR_RE.search(raw).group(1))
     # Sentinel default so a missing year cannot silently become "today" or
     # Gmail received time. dateutil fills absent fields from default=.
-    sentinel = datetime(1900, 1, 1, 0, 0, 0)
+    # Two sentinels: a day or month missing from raw parses differently.
+    sentinels = (datetime(1900, 1, 1), datetime(1900, 2, 2))
+    # Indian numeric dates are day first; dateutil assumes month first.
+    dayfirst = bool(_NUMERIC_DAY_FIRST_RE.search(raw))
     try:
-        parsed = dateutil_parser.parse(raw, fuzzy=True, default=sentinel)
+        parsed, check = (
+            dateutil_parser.parse(raw, fuzzy=True, default=sentinel, dayfirst=dayfirst)
+            for sentinel in sentinels
+        )
     except (ValueError, OverflowError):
         return None
 
-    if parsed is None or parsed.year == 1900:
+    if parsed != check or parsed.year == 1900:
         return None
     if parsed.year != year_in_raw:
         return None
@@ -339,36 +349,6 @@ def merge_ollama_enrichment(
         if text:
             ticket[field] = text
     return ticket
-
-
-def strip_for_tableau(tickets: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Drop booking IDs, exact seats, and Gmail message IDs."""
-    rows = []
-    for ticket in tickets:
-        iso = ticket.get("show_date_iso")
-        year = None
-        month = None
-        if iso and len(iso) >= 7:
-            year = iso[:4]
-            month = iso[:7]
-        elif ticket.get("show_date_raw"):
-            year_match = _YEAR_RE.search(ticket["show_date_raw"])
-            if year_match:
-                year = year_match.group(1)
-        rows.append(
-            {
-                "movie_title": ticket.get("movie_title"),
-                "cinema_name": ticket.get("cinema_name") or ticket.get("cinema_raw"),
-                "city": ticket.get("city"),
-                "year": year,
-                "month": month,
-                "quantity": ticket.get("quantity"),
-                "amount": ticket.get("amount"),
-                "currency": ticket.get("currency"),
-                "poster_url": ticket.get("poster_url"),
-            }
-        )
-    return rows
 
 
 def extract_year_from_iso_or_raw(ticket: Dict[str, Any]) -> Optional[str]:

@@ -33,7 +33,7 @@ bookmyshow-ticket-gallery/
 │   │   └── utils/
 │   │       └── ticketHelpers.js # Date/currency/category helpers
 │   └── public/
-│       └── tickets.json       # Output from scraper
+│       └── gallery.json       # Public fields only, from export-gallery
 │
 ├── shared-config/             # ✅ COMPLETE
 │   └── ticket_helpers.py       # Shared utilities for Python
@@ -88,7 +88,7 @@ bookmyshow-ticket-gallery/
   - Writing one-line event blurb
   - Resolving ambiguous cases
 - **Poster fallback**: TMDb API lookup for movies (no coverage for concerts/sports/comedy)
-- Outputs `tickets.json` with structured records
+- Outputs `python-scraper/data/tickets.json` with full private records (gitignored)
 
 #### **ticket_helpers.py** (in `shared-config/`) - Shared Utilities
 - `clean_text()` - Remove extra whitespace, special chars
@@ -104,7 +104,7 @@ bookmyshow-ticket-gallery/
 #### **Tech Stack**
 - Vite + React + Tailwind CSS
 - Local dev server (port 5173)
-- **No backend needed** for v1 (reads static `tickets.json`)
+- **No backend needed** for v1 (reads static `gallery.json`)
 
 #### **Components**
 - **Gallery.jsx** - Grid of ticket cards with filters/sort
@@ -112,10 +112,7 @@ bookmyshow-ticket-gallery/
 - **TicketCard.jsx** - Individual ticket card design:
   - Poster image
   - Event name
-  - Venue, date, time
-  - Seat info
-  - Category badge
-  - Amount
+  - Venue and date (show time, seats and amount stay private)
 
 #### **Utils (`ticketHelpers.js`)**
 - `CATEGORY_COLORS` - Tailwind colors per category
@@ -307,7 +304,7 @@ python salesforce_headless.py --input ../shared-config/fixtures/sample_tickets.j
 
 ### **Step 8: Push Real Tickets (Optional)**
 ```bash
-python salesforce_headless.py --input ../react-app/public/tickets.json
+python salesforce_headless.py --input ../python-scraper/data/tickets.json
 ```
 
 ---

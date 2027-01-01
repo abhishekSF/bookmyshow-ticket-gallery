@@ -182,8 +182,8 @@ def test_dry_run_counts_match_tickets_json():
     assert "Booking_Id__c" in printed
 
 
-def test_committed_tickets_json_dry_run_counts():
-    path = Path(__file__).resolve().parents[2] / "react-app" / "public" / "tickets.json"
+def test_sample_tickets_dry_run_counts():
+    path = Path(__file__).parent / "fixtures" / "sample_tickets.json"
     tickets = json.loads(path.read_text())
     summary = summarize(tickets)
     assert summary.total == len(tickets)

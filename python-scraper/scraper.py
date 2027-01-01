@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -18,6 +19,7 @@ SHARED = Path(__file__).resolve().parent.parent / "shared-config"
 sys.path.insert(0, str(SHARED))
 
 from ticket_helpers import (  # noqa: E402
+    IST,
     clean_text,
     empty_ticket,
     finalize_ticket,
@@ -122,6 +124,14 @@ def _parse_amount(raw: Optional[str]) -> Optional[float]:
         return None
 
 
+def _received_at(email: Dict[str, Any]) -> Optional[str]:
+    """Gmail internalDate (epoch milliseconds) as an India-time ISO string."""
+    try:
+        return datetime.fromtimestamp(int(email["internal_date"]) // 1000, IST).isoformat()
+    except (KeyError, TypeError, ValueError, OverflowError, OSError):
+        return None
+
+
 def parse_email(email: Dict[str, Any]) -> Dict[str, Any]:
     """
     Parse one stored Gmail message dict into a tickets.json record.
@@ -131,6 +141,7 @@ def parse_email(email: Dict[str, Any]) -> Dict[str, Any]:
     """
     source_id = str(email.get("id") or email.get("source_message_id") or "unknown")
     ticket = empty_ticket(source_id)
+    ticket["received_at"] = _received_at(email)
     text = _plain_text(email)
 
     booking_id = _first_match(BOOKING_ID_PATTERNS, text)

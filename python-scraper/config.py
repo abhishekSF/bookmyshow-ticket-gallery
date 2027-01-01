@@ -17,7 +17,8 @@ FILTERED_PATH = DATA_DIR / "filtered.json"
 PARSED_PATH = DATA_DIR / "parsed.json"
 ENRICHED_PATH = DATA_DIR / "enriched.json"
 POSTERS_PATH = DATA_DIR / "with_posters.json"
-DEFAULT_TICKETS_PATH = REPO_ROOT / "react-app" / "public" / "tickets.json"
+DEFAULT_TICKETS_PATH = DATA_DIR / "tickets.json"
+GALLERY_PATH = REPO_ROOT / "react-app" / "public" / "gallery.json"
 DEFAULT_REVIEW_PATH = DATA_DIR / "review.json"
 TABLEAU_CSV_PATH = DATA_DIR / "tableau.csv"
 GMAIL_SCOPES = ("https://www.googleapis.com/auth/gmail.readonly",)
@@ -66,15 +67,40 @@ class Settings(BaseSettings):
 
     @property
     def tickets_path(self) -> Path:
-        return Path(self.tickets_json)
+        return SCRAPER_DIR / self.tickets_json
 
     @property
     def review_path(self) -> Path:
-        return Path(self.review_json)
+        return SCRAPER_DIR / self.review_json
 
     @property
     def gmail_readonly_scopes(self) -> tuple[str, ...]:
         return GMAIL_SCOPES
+
+
+def _is_inside(path: Path, folder: Path) -> bool:
+    # samefile, not string comparison: macOS paths ignore case.
+    return any(
+        parent.exists() and parent.samefile(folder) for parent in (path, *path.parents)
+    )
+
+
+def require_private_path(path: Path) -> Path:
+    """
+    Refuse to write full ticket records where git or the gallery could publish them.
+
+    Inside this repo only python-scraper/data/ is gitignored. Paths outside the
+    repo are allowed.
+    """
+    resolved = path.resolve()
+    if _is_inside(resolved, REPO_ROOT) and not _is_inside(resolved, DATA_DIR):
+        raise SystemExit(
+            f"Refusing to write full ticket records to {resolved}.\n"
+            f"Use a path under {DATA_DIR} or outside this repo. If you did not pass "
+            "a path, fix TICKETS_JSON and REVIEW_JSON in .env. "
+            "For the gallery, run: python main_scraper.py export-gallery"
+        )
+    return path
 
 
 def ensure_data_dirs() -> None:

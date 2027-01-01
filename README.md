@@ -1,15 +1,18 @@
 # Theatre gallery + Headless 360
 
-Movie confirmation emails from one Gmail mailbox become `tickets.json`. The React gallery reads that file. The Salesforce adapter writes `Ticket__c` from that file. Nothing else is a source of truth.
+Movie confirmation emails from one Gmail mailbox become a private `tickets.json`. The Salesforce adapter writes `Ticket__c` from that file. The React gallery reads `gallery.json`, a public copy with past shows and approved fields only.
 
 Spec: [`plan.md`](plan.md).
 
 ## Layout
 
-- `python-scraper/` — fetch, filter, parse, enrich, posters, export, dry-run, upsert
+- `python-scraper/` — fetch, filter, parse, enrich, posters, export, export-gallery, dry-run, upsert
 - `react-app/` — read-only gallery
 - `shared-config/ticket_helpers.py` — record shape, IST dates, Salesforce payload
-- `react-app/public/tickets.json` — the seam
+- `shared-config/public_tickets.py` — the allow-list for public fields
+- `python-scraper/data/tickets.json` — full private records, gitignored
+- `react-app/public/gallery.json` — past shows, public fields only, committed
+- `python-scraper/tests/fixtures/sample_tickets.json` — made-up full records for tests and demos
 
 ## Setup
 
@@ -36,12 +39,48 @@ python main_scraper.py filter
 python main_scraper.py parse
 python main_scraper.py enrich      # no-op if Ollama is down; never edits factual fields
 python main_scraper.py posters     # TMDb by title; miss = fallback art
-python main_scraper.py export      # tickets.json + review.json
+python main_scraper.py export      # private tickets.json + review.json
+python main_scraper.py export-gallery   # public gallery.json
 ```
 
-Or `python main_scraper.py pipeline --fetch`.
+Or `python main_scraper.py pipeline --fetch`, then `export-gallery`. The pipeline never updates the gallery by itself.
 
-Export writes `react-app/public/tickets.json` (complete and incomplete) and `python-scraper/data/review.json` (incomplete only).
+Export writes `python-scraper/data/tickets.json` (complete and incomplete) and `python-scraper/data/review.json` (incomplete only). Everything in `data/` is gitignored. Inside this repo, export refuses any other path, including one set by `TICKETS_JSON`, `REVIEW_JSON`, `--tickets` or `--review`. Outside the repo, keeping the file private is up to you.
+
+If your `.env` still has `TICKETS_JSON=../react-app/public/tickets.json`, change it to `./data/tickets.json`.
+
+## What the gallery publishes
+
+`react-app/public/gallery.json` is committed to a public repo and loaded by the browser. Publishing an upcoming visit would show where you are going to be, so `export-gallery` only includes past shows. A show can appear from the day after its date, in India time. Nothing updates by itself: run `export-gallery` again to add shows that have since passed.
+
+The command prints how many shows it held back, in two groups:
+
+- **Dated today or later.**
+- **With a date that cannot be shown to be past.** This covers tickets with no readable date, and some with no year. For a date with no year, it takes the first such day on or after the email arrived (`received_at`) and publishes the show only once that day is past. The gallery still shows the year as unknown.
+
+Tickets parsed before `received_at` existed do not have it. Run `parse` and the later stages again to fill it in from the stored raw mail.
+
+For the shows it does publish, `export-gallery` writes these fields and nothing else:
+
+| Public field | Comes from |
+| --- | --- |
+| `title` | `movie_title` |
+| `hall` | `cinema_name` |
+| `auditorium`, `format`, `picture_verdict`, `sound_verdict`, `source_type` | same name |
+| `date` | date only; `14 Feb` when the email has no year |
+| `row_zone` | same name; `front`, `middle` or `back` only |
+| `evidence_status` | same name; `confirmed`, `claimed` or `planned` only |
+| `poster_url` | same name; TMDb images only |
+
+Show time, price, ticket count, companions, city, blurb, booking ID, seat, message ID, phone, email, QR and payment data stay private. So does any field added later, until someone adds it to `PUBLIC_FIELDS`.
+
+A public field is also left empty when its text looks private, for example a title that picked up a seat or booking ID from the email. The command prints which field it left empty. These checks catch known patterns, so look over the `gallery.json` diff before you commit it.
+
+The parser does not produce `auditorium`, `format`, `row_zone`, the verdicts, `evidence_status` or `source_type` yet. They stay `null`; nothing guesses them from the seat or email.
+
+To rebuild the sample gallery: `python main_scraper.py export-gallery --tickets tests/fixtures/sample_tickets.json`. It publishes three of the four samples. 3 Idiots has no year and no received date, so it is held back.
+
+## Run the gallery
 
 ```bash
 cd react-app
@@ -49,11 +88,11 @@ npm install
 npm run dev
 ```
 
-Gallery: year / cinema / city filters, sort, dark-gradient film icon when `poster_url` is missing.
+Gallery: year / cinema filters, sort, dark-gradient film icon when `poster_url` is missing.
 
 ## Salesforce dry-run and confirm
 
-The write adapter reads `tickets.json` only. It never reads Gmail.
+The write adapter reads the private `tickets.json` only. It never reads Gmail or `gallery.json`.
 
 ```bash
 cd python-scraper
@@ -85,7 +124,7 @@ Would skip:          2
 python main_scraper.py tableau
 ```
 
-Writes `python-scraper/data/tableau.csv` without booking IDs, exact seats, or Gmail message IDs.
+Writes `python-scraper/data/tableau.csv` for Tableau Public. It follows the gallery's rules, plus city: past shows only, and no booking IDs, seats, message IDs, show times, prices or ticket counts.
 
 ## Tests
 
@@ -94,7 +133,7 @@ cd python-scraper
 pytest tests -q
 ```
 
-The lock tests prove: ISO includes `+05:30`, a dateless year is not filled from Gmail received time, and `--confirm` refuses `complete: false`.
+The lock tests prove: ISO includes `+05:30`, a dateless year is not filled from Gmail received time, and `--confirm` refuses `complete: false`. The public export tests prove that unknown fields and shows dated today or later cannot reach `gallery.json`, and that full records only go to private paths.
 
 ## Secrets
 

@@ -5,8 +5,8 @@ export default function Loading() {
     <div className="min-h-screen bg-black py-8 px-6">
       <div className="max-w-6xl mx-auto animate-pulse">
         <div className="h-8 bg-zinc-800 rounded w-64 mb-8" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          {[0, 1, 2, 3].map((key) => (
+        <div className="grid grid-cols-3 gap-4 mb-8">
+          {[0, 1, 2].map((key) => (
             <div key={key} className="h-20 bg-zinc-900 rounded-xl border border-zinc-800" />
           ))}
         </div>

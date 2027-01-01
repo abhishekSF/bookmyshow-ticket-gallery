@@ -1,0 +1,41 @@
+[
+  {
+    "title": "Dune: Part Two",
+    "hall": "PVR Forum Mall",
+    "auditorium": null,
+    "date": "2026-03-15",
+    "format": null,
+    "row_zone": null,
+    "picture_verdict": null,
+    "sound_verdict": null,
+    "evidence_status": null,
+    "source_type": null,
+    "poster_url": null
+  },
+  {
+    "title": "Jawan",
+    "hall": "PVR Powai",
+    "auditorium": null,
+    "date": "2025-05-01",
+    "format": null,
+    "row_zone": null,
+    "picture_verdict": null,
+    "sound_verdict": null,
+    "evidence_status": null,
+    "source_type": null,
+    "poster_url": null
+  },
+  {
+    "title": "Kabir Singh",
+    "hall": "Cinepolis Bandra",
+    "auditorium": null,
+    "date": "2025-06-01",
+    "format": null,
+    "row_zone": null,
+    "picture_verdict": null,
+    "sound_verdict": null,
+    "evidence_status": null,
+    "source_type": null,
+    "poster_url": null
+  }
+]

@@ -42,7 +42,7 @@ bookmyshow-ticket-gallery/
 │   ├── tailwind.config.js               # Tailwind configuration ✅
 │   ├── postcss.config.js                 # PostCSS configuration ✅
 │   ├── public/
-│   │   └── tickets.json                  # Sample ticket data ✅
+│   │   └── gallery.json                  # Public fields only ✅
 │   └── src/
 │       ├── index.js                      # React entry point ✅
 │       ├── App.jsx                       # Main app with routing ✅
@@ -83,14 +83,14 @@ bookmyshow-ticket-gallery/
 - Deterministic email parsing using regex + BeautifulSoup
 - Ollama enrichment for low-confidence extractions (NOT for primary data extraction)
 - TMDb API fallback for movie poster art
-- Output: `tickets.json` with structured records
+- Output: `python-scraper/data/tickets.json` with full private records (gitignored)
 
 **Architecture:**
 ```
 Gmail API → (fetch emails) → Deterministic Parser → Ollama (enrichment only) → TMDb (poster fallback) → tickets.json
 ```
 
-**Note:** The React frontend reads `tickets.json` directly (no live backend needed). Ollama is called offline by Python script only.
+**Note:** The React frontend reads `react-app/public/gallery.json`, built by `export-gallery` from allow-listed fields (no live backend needed). Ollama is called offline by Python script only.
 
 ### 2. React Frontend (`react-app/`) ✅
 
@@ -108,7 +108,7 @@ Gmail API → (fetch emails) → Deterministic Parser → Ollama (enrichment onl
 | `src/components/TicketCard.jsx` | Individual ticket card component | ✅ Working |
 | `src/components/Loading.jsx` | Loading state component | ✅ Working |
 | `src/utils/ticketHelpers.js` | React utilities (date parsing, etc.) | ✅ Working |
-| `public/tickets.json` | Sample ticket data | ✅ Present |
+| `public/gallery.json` | Public ticket fields only | ✅ Present |
 
 **Features:**
 - Responsive ticket gallery grid with Tailwind CSS
@@ -394,7 +394,7 @@ python-dotenv>=1.0.0
 
 **File:** `salesforce-headless/fixtures/sample_tickets.json`
 
-**Action:** Copy from `react-app/public/tickets.json`
+**Action:** Copy from `python-scraper/tests/fixtures/sample_tickets.json`
 
 **Purpose:** Test Salesforce integration without needing real Gmail data
 
@@ -644,7 +644,7 @@ Please confirm these decisions before I proceed with Salesforce integration:
 5. **Test with sample data:**
    ```bash
    # Copy sample tickets to shared-config
-   cp react-app/public/tickets.json shared-config/sample_tickets.json
+   cp python-scraper/tests/fixtures/sample_tickets.json shared-config/sample_tickets.json
    ```
    ```bash
    cd salesforce-headless

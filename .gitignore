@@ -18,14 +18,12 @@ __pycache__/
 .mypy_cache/
 python-scraper/.cache/
 
-# Pipeline output (sample gallery file stays committed)
-python-scraper/data/raw_emails/
-python-scraper/data/filtered.json
-python-scraper/data/parsed.json
-python-scraper/data/enriched.json
-python-scraper/data/with_posters.json
-python-scraper/data/review.json
-python-scraper/data/tableau.csv
+# Pipeline output holds full ticket records, so everything here stays local
+python-scraper/data/*
+!python-scraper/data/.gitkeep
+
+# Old home of the full records. Only gallery.json belongs in public/
+react-app/public/tickets.json
 
 # Node / Vite
 node_modules/
