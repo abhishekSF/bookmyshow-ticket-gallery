@@ -80,7 +80,7 @@
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-**Note on Backend**: No live backend needed for v1. Ollama is called offline by Python scraper only. React frontend reads static tickets.json. No CORS issues.
+**Note on Backend**: No live backend needed for v1. Ollama is called offline by Python scraper only. React frontend reads static gallery.json (public fields only). No CORS issues.
 
 ---
 
@@ -102,7 +102,7 @@ bookmyshow-ticket-gallery/
 │   ├── vite.config.js
 │   ├── tailwind.config.js
 │   ├── public/
-│   │   └── tickets.json            # Sample ticket data
+│   │   └── gallery.json            # Public fields only
 │   └── src/
 │       ├── index.js
 │       ├── App.css
@@ -712,7 +712,7 @@ Transforms tickets.json records and pushes to Salesforce via Data API v61.0.
 
 ### Phase 9: Create Sample Fixtures
 **File**: `salesforce-headless/fixtures/sample_tickets.json`
-- Copy from `react-app/public/tickets.json` or similar
+- Copy from `python-scraper/tests/fixtures/sample_tickets.json` or similar
 
 ### Phase 10: Update .env.example
 ```bash

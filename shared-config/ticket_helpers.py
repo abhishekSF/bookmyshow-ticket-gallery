@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 IST_OFFSET = "+05:30"
 CATEGORY_MOVIE = "Movie"
@@ -339,36 +339,6 @@ def merge_ollama_enrichment(
         if text:
             ticket[field] = text
     return ticket
-
-
-def strip_for_tableau(tickets: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Drop booking IDs, exact seats, and Gmail message IDs."""
-    rows = []
-    for ticket in tickets:
-        iso = ticket.get("show_date_iso")
-        year = None
-        month = None
-        if iso and len(iso) >= 7:
-            year = iso[:4]
-            month = iso[:7]
-        elif ticket.get("show_date_raw"):
-            year_match = _YEAR_RE.search(ticket["show_date_raw"])
-            if year_match:
-                year = year_match.group(1)
-        rows.append(
-            {
-                "movie_title": ticket.get("movie_title"),
-                "cinema_name": ticket.get("cinema_name") or ticket.get("cinema_raw"),
-                "city": ticket.get("city"),
-                "year": year,
-                "month": month,
-                "quantity": ticket.get("quantity"),
-                "amount": ticket.get("amount"),
-                "currency": ticket.get("currency"),
-                "poster_url": ticket.get("poster_url"),
-            }
-        )
-    return rows
 
 
 def extract_year_from_iso_or_raw(ticket: Dict[str, Any]) -> Optional[str]:

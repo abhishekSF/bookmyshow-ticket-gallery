@@ -10,7 +10,7 @@ This is an art-of-possible demo on a real mailbox. Concerts, sports, comedy, and
 
 ## Architecture
 
-Nine named stages, one file seam. tickets.json is the contract between parse, gallery, and Salesforce write. The gallery only reads that file. The write adapter only reads that file.
+Nine named stages, one private file seam. tickets.json holds full records in python-scraper/data/, which is gitignored. The write adapter only reads that file. The gallery only reads react-app/public/gallery.json, which export-gallery builds from tickets.json with an allow-list.
 
 Headless 360 and standard REST sit behind one upsert interface keyed on Booking_Id__c. Swap the adapter, keep the payload. The v1 store is the JSON file. The durable thing is the record shape. No Kubernetes, queues, multi-tenant IAM, event buses, or SQL database.
 
@@ -21,10 +21,10 @@ Headless 360 and standard REST sit behind one upsert interface keyed on Booking_
 3. Deterministic parse. Booking ID, movie title, cinema, date and time, seats, amount, currency. Sets complete and missing_fields. No Ollama.
 4. Ollama enrichment. Cinema name, city, blurb only. llama3.1:8b or qwen2.5:7b-instruct, temperature 0, strict JSON, validate then merge. Discard on failure. Ollama does not touch factual fields. Period.
 5. TMDb posters. Lookup by title. Miss: dark gradient plus film icon.
-6. Export to tickets.json. Incomplete also in review.json.
+6. Export to private tickets.json. Incomplete also in review.json. A separate export-gallery step writes public gallery.json.
 7. Salesforce dry-run. Payload plus create, update, skip counts. No write.
 8. Salesforce upsert. Complete records, --confirm only. Headless 360 PATCH by Booking_Id__c. REST fallback. No local sync file.
-9. Optional Tableau from a stripped CSV: movies per year or month, spend, top cinemas.
+9. Optional Tableau from a stripped CSV: movies per year or month, top cinemas.
 
 ## Record contract
 
@@ -63,7 +63,7 @@ Would skip is incomplete records plus adapter refusals. Counts must match ticket
 
 ## Security
 
-Gmail scope is gmail.readonly. Never request modify or send. Secrets live in env or gitignored files: OAuth client, tokens.json, TMDb key, Connected App credentials. Ollama stays local. Booking text does not leave the machine for enrichment. Connected App: Ticket__c create and update, describe if needed. No unrelated objects. Private: booking IDs, exact seats, Gmail message IDs. Publishable after strip: posters, titles, cinema, city, month, spend totals. Tableau Public is public. Strip before upload.
+Gmail scope is gmail.readonly. Never request modify or send. Secrets live in env or gitignored files: OAuth client, tokens.json, TMDb key, Connected App credentials. Ollama stays local. Booking text does not leave the machine for enrichment. Connected App: Ticket__c create and update, describe if needed. No unrelated objects. Private by default. Publishable fields are the PUBLIC_FIELDS allow-list in shared-config/public_tickets.py: title, hall, auditorium, date, format, row zone, picture and sound verdicts, evidence status, source type, poster. Show time, price, ticket count, companions, booking IDs, exact seats and Gmail message IDs are never public. Tableau Public is public. Strip before upload.
 
 ## Reliability
 
@@ -75,7 +75,7 @@ One mailbox, tens to hundreds of tickets. tickets.json is the right store. No da
 
 ## Composability
 
-Stages run alone: fetch, filter, parse, enrich, posters, export, dry-run, upsert. Gallery never writes. Salesforce write never reads Gmail. Tableau never sees Salesforce live.
+Stages run alone: fetch, filter, parse, enrich, posters, export, export-gallery, dry-run, upsert. Gallery never writes. Salesforce write never reads Gmail. Tableau never sees Salesforce live.
 
 Free stack: Gmail API, BeautifulSoup, dateutil, Ollama, TMDb, Vite, Tailwind, Salesforce Dev Org, Tableau Public via CSV.
 
@@ -88,7 +88,7 @@ Free stack: Gmail API, BeautifulSoup, dateutil, Ollama, TMDb, Vite, Tailwind, Sa
 - 09:45-11:15 Movie-only parser to tickets.json.
 - 11:15-12:00 Ollama enrichment and TMDb posters.
 - 12:00-13:00 Lunch.
-- 13:00-14:30 React gallery: stub cards, year/cinema/city filters, sort.
+- 13:00-14:30 React gallery: stub cards, year/cinema filters, sort.
 - 14:30-16:00 Salesforce dry-run, upsert, verify. REST fallback. Auth is the sink.
 - 16:00-16:30 Stretch only if ahead: CSV to Tableau Public.
 - 16:30 onward. README, screenshots, demo script.
@@ -96,7 +96,7 @@ Free stack: Gmail API, BeautifulSoup, dateutil, Ollama, TMDb, Vite, Tailwind, Sa
 ## Success
 
 - One real BookMyShow movie email parsed into a complete ticket.
-- tickets.json on disk. Gallery renders it with a poster or fallback.
+- tickets.json on disk. Gallery renders its public copy with a poster or fallback.
 - Dry-run prints the counts layout above.
 - One confirmed upsert visible on Ticket__c, or REST fallback did the same.
 - Demo walked in under 5 minutes on the narrative below.
@@ -117,7 +117,7 @@ Gmail OAuth is the early time sink.
 
 Headless 360 tooling is new as of TDX 2026. Verify whether MCP write tools use standard Connected App OAuth or something MCP-specific. Keep the REST fallback ready.
 
-Tableau Public data is public once uploaded. Strip booking IDs, exact seats, and message IDs, or do not publish.
+Tableau Public data is public once uploaded. The CSV carries gallery-safe fields plus city. Do not publish anything else.
 
 ## Tracking-bot handoff
 
@@ -125,7 +125,7 @@ Other bot name TBD. All statuses start as not-started: preflight, fetch, parse, 
 
 ## Flow
 
-flowchart LR: Gmail --> Filter --> Parse --> Enrich --> Posters; Posters --> Gallery; Posters --> DryRun --> Upsert --> TicketC; TicketC -.-> Tableau
+flowchart LR: Gmail --> Filter --> Parse --> Enrich --> Posters --> TicketsJson; TicketsJson --> ExportGallery --> Gallery; TicketsJson --> DryRun --> Upsert --> TicketC; TicketsJson -.-> Tableau
 
 ## Later, only if it earns it
 

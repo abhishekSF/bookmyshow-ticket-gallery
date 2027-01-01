@@ -197,7 +197,7 @@ class SalesforceHeadless:
 python salesforce_headless.py --input fixtures/sample_tickets.json
 
 # Then push real tickets
-python salesforce_headless.py --input react-app/public/tickets.json
+python salesforce_headless.py --input python-scraper/data/tickets.json
 ```
 
 ### 9. Verify in Salesforce

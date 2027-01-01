@@ -2,6 +2,8 @@
 CLI for the nine stages. Each subcommand is runnable alone.
 
   fetch | filter | parse | enrich | posters | export | dry-run | upsert | tableau
+
+export writes full private records. export-gallery writes the public file.
 """
 
 from __future__ import annotations
@@ -15,23 +17,26 @@ from typing import Any, Dict, List
 from config import (
     ENRICHED_PATH,
     FILTERED_PATH,
+    GALLERY_PATH,
     PARSED_PATH,
     POSTERS_PATH,
     RAW_EMAIL_DIR,
     ensure_data_dirs,
+    require_private_path,
     settings,
 )
 from gmail_client import email_text, fetch_and_store, load_raw_emails
 from movie_filter import is_movie_booking, score_email
 from ollama_client import OllamaClient
 from posters import apply_poster
-from salesforce_write import dry_run, upsert_tickets
+from salesforce_write import dry_run, load_tickets, upsert_tickets
 from scraper import parse_email
 from tableau_export import export_csv
 
 SHARED = Path(__file__).resolve().parent.parent / "shared-config"
 sys.path.insert(0, str(SHARED))
 
+from public_tickets import public_record, withheld_fields  # noqa: E402
 from ticket_helpers import finalize_ticket, merge_ollama_enrichment  # noqa: E402
 
 
@@ -126,11 +131,23 @@ def cmd_posters(args: argparse.Namespace) -> None:
     _write_json(POSTERS_PATH, updated)
 
 
+def _full_tickets_path(args: argparse.Namespace) -> Path:
+    path = Path(args.tickets) if args.tickets else settings.tickets_path
+    if not path.exists():
+        raise SystemExit(
+            f"No ticket file at {path}. Run: python main_scraper.py export\n"
+            "If you did not pass a path, check TICKETS_JSON in .env."
+        )
+    return path
+
+
 def cmd_export(args: argparse.Namespace) -> None:
     tickets = _latest_tickets()
     tickets = [finalize_ticket(dict(t)) for t in tickets]
     tickets_path = Path(args.tickets) if args.tickets else settings.tickets_path
     review_path = Path(args.review) if args.review else settings.review_path
+    require_private_path(tickets_path)
+    require_private_path(review_path)
     _write_json(tickets_path, tickets)
     incomplete = [t for t in tickets if not t.get("complete")]
     _write_json(review_path, incomplete)
@@ -140,8 +157,20 @@ def cmd_export(args: argparse.Namespace) -> None:
     )
 
 
+def cmd_export_gallery(args: argparse.Namespace) -> None:
+    tickets_path = _full_tickets_path(args)
+    output_path = Path(args.output) if args.output else GALLERY_PATH
+    if output_path.resolve() == tickets_path.resolve():
+        raise SystemExit("--output is the full ticket file; pick another path.")
+    tickets = load_tickets(tickets_path)
+    for position, ticket in enumerate(tickets, start=1):
+        for name in withheld_fields(ticket):
+            print(f"Ticket {position}: left {name} empty; its value did not pass the public check")
+    _write_json(output_path, [public_record(ticket) for ticket in tickets])
+
+
 def cmd_dry_run(args: argparse.Namespace) -> None:
-    tickets_path = Path(args.tickets) if args.tickets else settings.tickets_path
+    tickets_path = _full_tickets_path(args)
     adapter = None
     if getattr(args, "lookup", False):
         from salesforce_write import build_adapter
@@ -151,12 +180,12 @@ def cmd_dry_run(args: argparse.Namespace) -> None:
 
 
 def cmd_upsert(args: argparse.Namespace) -> None:
-    tickets_path = Path(args.tickets) if args.tickets else settings.tickets_path
+    tickets_path = _full_tickets_path(args)
     upsert_tickets(tickets_path, confirm=args.confirm)
 
 
 def cmd_tableau(args: argparse.Namespace) -> None:
-    tickets_path = Path(args.tickets) if args.tickets else settings.tickets_path
+    tickets_path = _full_tickets_path(args)
     path = export_csv(tickets_path)
     print(f"Wrote stripped CSV {path}")
 
@@ -174,7 +203,7 @@ def cmd_pipeline(args: argparse.Namespace) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="BookMyShow movie tickets: Gmail → tickets.json → gallery / Salesforce"
+        description="BookMyShow movie tickets: Gmail → private tickets.json → gallery / Salesforce"
     )
     parser.add_argument("--tickets", help="Path to tickets.json")
     parser.add_argument("--review", help="Path to review.json")
@@ -186,9 +215,14 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("parse", help="Deterministic parse to the tickets.json shape")
     sub.add_parser("enrich", help="Ollama cinema_name/city/blurb only")
     sub.add_parser("posters", help="TMDb poster lookup")
-    exp = sub.add_parser("export", help="Write tickets.json and review.json")
+    exp = sub.add_parser("export", help="Write private tickets.json and review.json")
     exp.add_argument("--tickets", help="Path to tickets.json")
     exp.add_argument("--review", help="Path to review.json")
+    gallery = sub.add_parser(
+        "export-gallery", help="Write the public gallery.json from allow-listed fields"
+    )
+    gallery.add_argument("--tickets", help="Path to the private tickets.json")
+    gallery.add_argument("--output", help="Path to the public gallery.json")
     dry = sub.add_parser("dry-run", help="Salesforce dry-run; no write")
     dry.add_argument("--tickets", help="Path to tickets.json")
     dry.add_argument(
@@ -203,7 +237,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Required to write. Incomplete records are never pushed.",
     )
-    tab = sub.add_parser("tableau", help="Stripped CSV: no booking IDs, seats, or message IDs")
+    tab = sub.add_parser("tableau", help="Stripped CSV: titles, cinemas, city, month, posters")
     tab.add_argument("--tickets", help="Path to tickets.json")
     pipe = sub.add_parser("pipeline", help="parse→enrich→posters→export→dry-run")
     pipe.add_argument("--fetch", action="store_true", help="Fetch Gmail before parse")
@@ -222,6 +256,7 @@ def main(argv: List[str] | None = None) -> None:
         "enrich": cmd_enrich,
         "posters": cmd_posters,
         "export": cmd_export,
+        "export-gallery": cmd_export_gallery,
         "dry-run": cmd_dry_run,
         "upsert": cmd_upsert,
         "tableau": cmd_tableau,
