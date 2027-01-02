@@ -4,6 +4,8 @@ Salesforce is a copy of the Git log. This folder deploys the objects, the three 
 
 No org was available while this was built. The checks that did run are listed at the end. Deploy, Apex tests, bulk upsert, agent publish, and the chat cards still need your org.
 
+Developer Edition allows 150 AI requests an hour, and Salesforce may end the org after 45 days without a login. Keep public consumer traffic on talkies.asmgkr.com. Git stays the record.
+
 ## What was wrong in the starter kit
 
 - `Auditorium__c` description contained a raw `&`, so the object XML was not well-formed.
@@ -13,7 +15,7 @@ No org was available while this was built. The checks that did run are listed at
 - Sharing was Read/Write. The objects are now Private. The agent permission set grants View All Records, because a Service agent runs as the agent user and respects that user's sharing.
 - The hall card targeted Experience Cloud pages. Apex-based types are not supported there. The cards target `lightning__AgentforceOutput` only, and each type has an `enhancedWebChat` renderer.
 - `Movie__c.Language__c` was wrong: one film can be logged in more than one language. Language is on `Screening__c`.
-- The sync script used `hyd-devi-70mm` and invented metro distances and a best row for every hall. Hall ids now match the public dataset, including `devi-70mm`. Widths come from bada-screen. A hall with no published width stays blank.
+- The sync script used `hyd-devi-70mm`. The public dataset id is `devi-70mm`, and the CSV keeps that id. Hall specs come from the locked hall-spec list: PCX stays 98.6 ft and 101.6 ft, Devi is 81 ft, and a hall with no published width stays blank.
 - The kit CSVs still contained two private phrases that the public dataset has since removed. `dist_csv` is regenerated from `data/screenings.public.json`.
 
 Docs used for those fixes:
@@ -92,7 +94,7 @@ The five demo prompts are in `agent/demo-prompts.md`.
 
 ## Guest user
 
-The cards render the action output. They do not query Salesforce. Assign `Talkies_Guest_Access` to the site guest user only if you later add a guest query. Guest users cannot be given View All Records. A guest read of these Private objects needs a guest sharing rule whose `guestUser` is that site's guest nickname. Create that rule in the org after the site exists. Do not put a guessed nickname in this repo.
+Assign `Talkies_Guest_Access` to the site guest user. It grants read on the three objects and access to the Apex classes. The cards render the action output and do not query Salesforce. Guest users cannot be given View All Records. A guest read of these Private objects needs a guest sharing rule whose `guestUser` is that site's guest nickname. Create that rule in the org after the site exists. Do not put a guessed nickname in this repo.
 
 ## Checks that ran without an org
 

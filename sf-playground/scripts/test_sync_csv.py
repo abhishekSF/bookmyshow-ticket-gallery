@@ -46,13 +46,18 @@ class SyncCsvTest(unittest.TestCase):
         self.assertNotIn("IMAX", pcx["Projection_Tech__c"].upper())
         self.assertNotIn("100.1", self.blob)
 
-    def test_devi_uses_bada_screen_width(self):
-        self.assertEqual(self.by_hall["devi-70mm"]["Width_Ft_Primary__c"], "83")
+    def test_devi_uses_locked_spec_width_under_dataset_id(self):
+        devi = self.by_hall["devi-70mm"]
+        self.assertEqual(devi["Width_Ft_Primary__c"], "81.0")
+        self.assertEqual(devi["Best_Row_Zone__c"], "upper-balcony")
+        self.assertEqual(devi["Metro_Station__c"], "RTC X Roads")
 
     def test_unpublished_width_stays_blank(self):
         odeon = self.by_hall["hyd-inox-odeon-s8"]
         self.assertEqual(odeon["Width_Ft_Primary__c"], "")
-        self.assertEqual(odeon["Spec_Status__c"], "unverified")
+        self.assertEqual(odeon["Audio_System__c"], "DTS:X")
+        hdr = self.by_hall["prasads-hdr"]
+        self.assertEqual(hdr["Width_Ft_Primary__c"], "")
 
     def test_lookup_headers_and_private_phrases(self):
         self.assertIn("Movie__r.Title_Id__c", self.screenings[0])

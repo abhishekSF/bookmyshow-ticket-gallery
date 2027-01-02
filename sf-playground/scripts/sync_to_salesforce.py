@@ -3,9 +3,10 @@
 
 Lookup columns use the custom relationship name (Movie__r, Auditorium__r) and
 the parent's external ID, which is the form Bulk API requires for custom
-objects. Widths come only from bada-screen-specs.json. A hall with no published
-width is left blank. Competing widths are stored beside the published width and
-are never averaged. PCX is never labelled IMAX.
+objects. Hall specs come from known-auditorium-specs.json. A hall with no
+published width is left blank. Competing widths are stored beside the published
+width and are never averaged. PCX is never labelled IMAX. Dataset ids win:
+hyd-devi-70mm in the spec list is written as devi-70mm.
 """
 import csv
 import json
@@ -14,7 +15,11 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SPECS = json.loads((HERE / "bada-screen-specs.json").read_text(encoding="utf-8"))
+SPECS = json.loads((HERE / "known-auditorium-specs.json").read_text(encoding="utf-8"))
+SPEC_BY_ID = {}
+for spec in SPECS["halls"]:
+    dataset_id = SPECS.get("idAliases", {}).get(spec["auditoriumId"], spec["auditoriumId"])
+    SPEC_BY_ID[dataset_id] = spec
 
 
 def write_csv(path: Path, fieldnames, rows):
@@ -25,33 +30,36 @@ def write_csv(path: Path, fieldnames, rows):
         writer.writerows(rows)
 
 
-def projection(spec):
-    brand = spec.get("brand") or ""
-    projector = spec.get("projector") or ""
-    if brand and brand not in projector:
-        return f"{brand}, {projector}" if projector else brand
-    return projector
+def cell(value):
+    return "" if value is None else value
 
 
 def hall_row(aid, sample, visits):
-    spec = SPECS["halls"].get(aid)
-    competing = SPECS["competingWidths"].get(aid)
+    spec = SPEC_BY_ID.get(aid)
     if spec:
-        status = "disputed" if competing else "reported"
-        citation = SPECS["citation"]
-        if competing:
-            citation = competing["citation"]
-        checked = SPECS["checkedAt"]
-        width = spec["w"]
-        proj = projection(spec)
-        audio = spec.get("audio") or ""
+        width = cell(spec.get("widthFtPrimary"))
+        competing = cell(spec.get("widthFtCompeting"))
+        status = spec.get("specStatus") or "reported"
+        citation = spec.get("sourceCitation") or ""
+        checked = spec.get("checkedAt") or ""
+        proj = spec.get("projectionTech") or ""
+        audio = spec.get("audioSystem") or ""
+        row_zone = spec.get("bestRowZone") or ""
+        metro = cell(spec.get("metroStation"))
+        walk = cell(spec.get("metroWalkMeters"))
     else:
-        status = "unverified"
-        citation = "No published width in the bada-screen size table. Width omitted."
-        checked = ""
         width = ""
+        competing = ""
+        status = "unverified"
+        citation = "No locked hall spec for this auditorium id. Width omitted."
+        checked = ""
         proj = ""
         audio = ""
+        row_zone = ""
+        metro = ""
+        walk = ""
+    if "IMAX" in str(proj).upper() and aid == "prasads-pcx":
+        raise SystemExit("prasads-pcx projection must not say IMAX")
     return {
         "Auditorium_Id__c": aid,
         "Name": f"{sample['venue']} - {sample['screen']}"[:80],
@@ -59,13 +67,13 @@ def hall_row(aid, sample, visits):
         "Screen_Name__c": sample["screen"],
         "City__c": sample["city"],
         "Width_Ft_Primary__c": width,
-        "Width_Ft_Competing__c": "" if not competing else competing["widthFt"],
+        "Width_Ft_Competing__c": competing,
         "Spec_Status__c": status,
         "Projection_Tech__c": proj,
         "Audio_System__c": audio,
-        "Best_Row_Zone__c": "",
-        "Metro_Station__c": "",
-        "Metro_Walk_Meters__c": "",
+        "Best_Row_Zone__c": row_zone,
+        "Metro_Station__c": metro,
+        "Metro_Walk_Meters__c": walk,
         "Source_Citation__c": citation[:255],
         "Checked_At__c": checked,
         "Total_Visits__c": visits,

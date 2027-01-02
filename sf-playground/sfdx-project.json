@@ -8,5 +8,5 @@
   "name": "talkies-sf-playground",
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
-  "sourceApiVersion": "67.0"
+  "sourceApiVersion": "64.0"
 }
