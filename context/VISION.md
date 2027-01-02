@@ -30,12 +30,16 @@ Do **not** collapse the consumer app and the Salesforce portfolio demo into one 
 ## 3. Non-Negotiable Principles (Locked 2027-01-02)
 1. **Git is the System of Record.** Every frontend (`talkies.asmgkr.com`) and Salesforce org rebuilds cleanly from canonical Git JSON and attributed spec files.
 2. **Proofread & Challenge — Never Alter Published Specs.** Existing published measurements in `bada-screen` and external directories are never silently overwritten. We proofread, verify, challenge discrepancies with evidence, and display competing claims side-by-side (e.g., Prasads PCX `98.6 ft` vs. `101.6 ft`) with citations and `checkedAt` dates. Never call PCX "IMAX."
-3. **Separate Picture, Sound, and Row Zone.** A single star rating destroys theatrical nuance. Store picture verdict, sound verdict, and row zone separately from physical hall specs. Whether the lights stayed off through the credits is part of that observation, not a hall spec.
-4. **Privacy by Absence (Not Prompt Promises).** Personal Gmail is never connected via broad OAuth to Salesforce or GitHub. Sensitive fields (booking refs, exact seats, QR codes, prices, show times, companions, phone/email) never enter the public repo or Salesforce org. City is public.
-5. **Copyright-Safe Community Sharing (`talkies.asmgkr.com`).** Community posts focus on reviews, scene discussions, auditorium feedback, redrawn non-PII ticket stubs, and original/non-copyrighted photography (lobby/marquee shots, scale graphics)—never pirated clips or copyrighted stills.
-6. **What counts.** One row is one film at one show. Confirmed and Claimed visits both count in headline totals, with the evidence badge visible. Planned visits never count.
-7. **Hall ids.** `bada-screen` owns hall ids and measurements. This project links to those ids and does not invent a second id for a hall that already has one.
-8. **Data 360.** Never connect Data 360 to a repository that receives private ticket intake. Add Hybrid Search only after a dedicated public knowledge repo has at least 20 attributed hall or verdict documents.
+3. **Separate Picture, Sound, and Row Zone.** A single star rating destroys theatrical nuance. Keep physical hall specs separate from picture verdict, sound verdict, whether the credits lights stayed off, and row zone.
+4. **Privacy by Absence (Not Prompt Promises).** Personal Gmail is never connected via broad OAuth to Salesforce or GitHub. Never add a booking reference, exact seats, ticket price, show time, companions, QR codes, personal email or phone, or home coordinates to public schemas, Git files, or Salesforce objects. City is public.
+5. **Copyright-Safe Community Sharing (`talkies.asmgkr.com`).** Community uploads are limited to original lobby or marquee photos with location data stripped, redrawn stubs, scale graphics, and fan art with a mandatory copyright attestation. Never pirated clips or copyrighted stills.
+6. **Stacked posters.** The default film gallery shows one poster per title (100 titles). Repeat watches stack behind a count and the `#ECEOApproved` badge.
+7. **What counts.** One row is one film at one show. Confirmed and Claimed visits both count in headline totals, with the evidence badge visible. Planned visits never count.
+8. **Hall ids.** `bada-screen` owns hall ids and measurements. This project links to those ids and does not invent a second id for a hall that already has one.
+9. **Data 360.** Never connect Salesforce Data 360 to a repository that receives private ticket intake. Add Hybrid Search only after a dedicated public knowledge repo has at least 20 attributed hall or verdict documents.
+10. **Validation gate.** Run `python scripts/validate_public_data.py data/screenings.public.json` before committing or opening any PR.
+
+Locked totals, recomputed from the rows: 122 screenings, 109 confirmed, 13 claimed, 100 titles, 82 screenings and 61 titles in 2026, 26 visits at Prasads Screen 6 (25 after the PCX upgrade and 1 before it), 39 visits across all six Prasads screens, 9 Dune: Part Three watches on 8 screens, and 2 confirmed 4DX visits. The 10th Dune watch is planned and is not counted.
 
 ---
 

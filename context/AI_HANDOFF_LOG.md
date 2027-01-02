@@ -4,7 +4,7 @@
 All AI contributors (Gemini, Claude, ChatGPT, Grok, Codex/CLI agents) MUST follow these rules:
 1. Read `context/VISION.md`, `context/DESIGN_SYSTEM.md`, and the latest entry below before proposing code or schema changes.
 2. Tag factual claims with provenance (`[V]` verified in code/ticket/doc, `[P]` press/secondary, `[I]` inferred/calculated, `[O]` opinion). Never fabricate screen dimensions or unverified visits.
-3. Never commit raw emails, booking IDs, QR codes, exact seats, ticket prices, phone numbers, home coordinates, or org secrets to a public repository.
+3. Never commit raw emails, booking IDs, QR codes, exact seats, ticket prices, show times, companions, phone numbers, home coordinates, or org secrets to a public repository. City is public.
 4. Keep `AGENTS.md` / `GEMINI.md` as thin pointers to `/context/`—never maintain forked copies of the vision.
 5. Append one structured YAML entry per major milestone or architectural decision.
 

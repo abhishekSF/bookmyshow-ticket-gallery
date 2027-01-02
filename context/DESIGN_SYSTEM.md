@@ -2,7 +2,7 @@
 
 **Date:** 2027-01-02 (v2.0)  
 **Philosophy:** *Cinematic on the surface. Scientific underneath.*  
-Take **interaction discipline** from Apple TV (focal hero, horizontal shelves, crisp focus states, minimal chrome)—not decorative glassmorphism or neon AI gradients. Let posters, redrawn stubs, and true-scale screen geometry carry the visual weight.
+Take **interaction discipline** from Apple TV (focal hero, horizontal shelves, crisp focus states, minimal chrome), without decorative neon AI gradients or heavy glassmorphism. Let posters, redrawn stubs, and true-scale screen geometry carry the visual weight.
 
 ---
 
@@ -22,7 +22,7 @@ Unifies `bada-screen` and `bookmyshow-ticket-gallery` across both `talkies.asmgk
 | `--status-disputed` | `#D6AD68` | Challenged/conflicting measurements (`98.6 ft` vs `101.6 ft`) / Claimed visits |
 
 Type:
-- **Display:** editorial serif for flagship stories.
+- **Display:** editorial serif for flagship stories, such as "22.5 hours on Arrakis".
 - **UI:** clean grotesque sans (Inter / SF Pro).
 - **Metrics:** tabular monospace for widths, aspect ratios, dates and row zones.
 
@@ -41,7 +41,7 @@ A clean typographic stamp rendered in `--accent-amber` (`#C9A66B`) with subtle 1
 ## 3. Two Front-Door Layouts
 ### A. `talkies.asmgkr.com` (Consumer Product & Community App)
 1. **Hero:** *Arrakis, To Scale* — 9 watches of *Dune: Part Three* across 8 screens drawn to shared physical scale with a 6-ft human figure and a 2.20:1 active-image overlay.
-2. **Pick a Screen:** Filter Hyderabad halls by Picture, Sound, Scale, or Metro Walking Distance (from nearest station exit; never personal home coordinates). Surface proofread/challenged specs transparently.
+2. **Pick a Screen:** Filter Hyderabad halls by Picture, Sound, Scale, or Metro Walking Distance (from the nearest station exit; never anchored to a personal home address). Surface proofread/challenged specs transparently.
 3. **Stacked Poster Archive & Redrawn Stubs:** 1 poster per unique `titleId` (100 titles). Repeats stack with a count and the ECEO seal, and fan out on click. Zero raw QR scans; typographic stubs show Date, Hall, Format as Shown, Row Zone, Evidence Badge, and separate Picture/Sound verdicts.
 4. **Community Experience Feed:** User reviews, theatrical experience logs (picture/sound/lights-at-credits), spoiler-gated favorite-scene discussions, and copyright-safe lobby/marquee sharing.
 
