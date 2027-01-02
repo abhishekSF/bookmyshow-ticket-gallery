@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Compare up to three halls. Keep both widths when sources disagree.</description>
+    <developerName>Compare_Halls</developerName>
+    <invocationTarget>HallCompareAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Compare_Halls</localDeveloperName>
+    <masterLabel>Compare Halls</masterLabel>
+    <progressIndicatorMessage>Reading the log...</progressIndicatorMessage>
+</GenAiFunction>

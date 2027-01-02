@@ -1,0 +1,5 @@
+{
+  "title": "Screening Card",
+  "description": "Redrawn screening stub",
+  "lightning:type": "@apexClassType/c__ScreeningCardResponse"
+}

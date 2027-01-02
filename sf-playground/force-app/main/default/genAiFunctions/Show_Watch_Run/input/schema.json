@@ -1,0 +1,14 @@
+{
+  "required": ["film"],
+  "unevaluatedProperties": false,
+  "properties": {
+    "film": {
+      "title": "film",
+      "description": "Title id or film name",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

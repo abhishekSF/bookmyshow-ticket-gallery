@@ -1,0 +1,11 @@
+.talkies-card{background:#08090B;color:#F2F2F0;border:1px solid #26292E;border-radius:14px;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.eyebrow{font-size:.68rem;letter-spacing:.12em;color:#C9A66B;font-weight:600;margin:0 0 4px}
+.headline{font-size:1.05rem;margin:0 0 10px}
+.hall-row{background:#111317;border:1px solid #26292E;border-radius:10px;padding:12px;margin:0 0 10px}
+.venue{font-weight:700}
+.screen,.cite,.fallback{color:#A0A5AD;font-size:.78rem}
+.width{font-family:ui-monospace,Menlo,monospace;font-weight:700;margin-top:6px}
+.note{color:#D6AD68;font-size:.78rem}
+.bar-track{height:10px;background:#191C21;border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.bar-fill{height:100%;background:linear-gradient(90deg,#C9A66B,#78B89A)}
+.stops{padding:0;margin:0;list-style:none}

@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-11",
+  "citation": "bada-screen src/data/hyderabad.ts, Hyderabad Theatres specs table read November 2026",
+  "competingWidths": {
+    "prasads-pcx": {
+      "widthFt": 101.6,
+      "citation": "bada-screen hyderabad.ts caveat: the same site's later blurb says 101.6 ft. The chart uses the specs row, 98.6 ft. Not averaged. Not IMAX."
+    }
+  },
+  "halls": {
+    "aaa-epiq": {"w": "30", "projector": "LED", "audio": "Dolby Atmos", "brand": "EPIQ"},
+    "aaa-s3": {"w": "53.3", "projector": "4K laser", "audio": "Dolby 7.1", "brand": ""},
+    "allu-dolby": {"w": "75", "projector": "Dolby Vision laser", "audio": "Dolby Atmos", "brand": "Dolby Cinema"},
+    "amb-hyderabad": {"w": "60.3", "projector": "Barco HDR", "audio": "Dolby Atmos", "brand": "HDR"},
+    "amb-s5": {"w": "33", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""},
+    "amb-s7": {"w": "33", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""},
+    "aparna-sham-s3": {"w": "53.5", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""},
+    "aparna-sham-s5": {"w": "60", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""},
+    "art-epiq": {"w": "57", "projector": "4K laser", "audio": "Dolby Atmos", "brand": "EPIQ"},
+    "art-s2": {"w": "43", "projector": "2K laser", "audio": "Dolby 7.1", "brand": ""},
+    "atrium-3": {"w": "45", "projector": "4K xenon", "audio": "Dolby Atmos", "brand": ""},
+    "atrium-4": {"w": "45", "projector": "4K xenon", "audio": "Dolby Atmos", "brand": ""},
+    "devi-70mm": {"w": "83", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""},
+    "inox-neck-s4": {"w": "48", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""},
+    "inox-neck-s6": {"w": "40", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""},
+    "inox-neck-s7": {"w": "35", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""},
+    "irrum-4dx": {"w": "50", "projector": "4K xenon", "audio": "Dolby 7.1", "brand": "4DX"},
+    "lakeshore-pxl": {"w": "55", "projector": "4K laser", "audio": "Dolby Atmos", "brand": "PXL"},
+    "mythri-vimal": {"w": "70", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""},
+    "prasads-hdr": {"w": "59.2", "projector": "Barco HDR", "audio": "Dolby Atmos", "brand": "HDR"},
+    "prasads-pcx": {"w": "98.6", "projector": "Dual 4K laser", "audio": "Dolby Atmos", "brand": "PCX"},
+    "prasads-s1": {"w": "55", "projector": "4K xenon", "audio": "Dolby Atmos", "brand": ""},
+    "prasads-s2": {"w": "55", "projector": "4K xenon", "audio": "Dolby Atmos", "brand": ""},
+    "prasads-s3": {"w": "59.2", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""},
+    "prasads-s5": {"w": "38", "projector": "4K xenon", "audio": "Dolby 7.1", "brand": ""},
+    "sandhya-70": {"w": "68", "projector": "4K xenon", "audio": "Dolby Atmos", "brand": ""},
+    "shiva-ganga": {"w": "66.8", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""},
+    "sudarshan": {"w": "55", "projector": "4K laser", "audio": "Dolby Atmos", "brand": ""}
+  }
+}

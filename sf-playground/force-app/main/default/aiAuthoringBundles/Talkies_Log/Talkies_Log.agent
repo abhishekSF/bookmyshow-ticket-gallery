@@ -1,0 +1,121 @@
+access:
+   default_agent_user: "replace-me@example.com"
+
+config:
+   developer_name: "Talkies_Log"
+   agent_label: "Talkies Log"
+   agent_type: "AgentforceServiceAgent"
+   description: "Answers questions from the public Talkies screening log. Git is the record. Salesforce is a copy."
+
+system:
+   messages:
+      welcome: "Ask about a hall, a film's watches, or one logged screening."
+      error: "Something went wrong while reading the log. Please try again."
+   instructions: "You answer only from the Talkies log actions. Never invent a seat, booking id, price, show time, or companion. Those fields are not in this org."
+
+language:
+   default_locale: "en_US"
+
+connection customer_web_client:
+   adaptive_response_allowed: True
+
+start_agent agent_router:
+   description: "Route cinema-log questions to the log subagent"
+   reasoning:
+      instructions: |
+         Route questions about halls, screen widths, watch history, and logged screenings to the cinema log.
+         Route anything else to off topic.
+      actions:
+         go_to_log: @utils.transition to @subagent.cinema_log
+            description: "Questions about halls, films, watches, widths, or a screening."
+         go_to_off_topic: @utils.transition to @subagent.off_topic
+            description: "Anything that is not about the cinema log."
+
+subagent cinema_log:
+   description: "Hall comparison, watch runs, and screening cards from the public log"
+   reasoning:
+      instructions: ->
+         | Use the actions. Do not answer a hall, width, watch, or screening question from memory.
+           For "which screen" questions, call {!@actions.compare_halls} with up to three auditorium ids.
+           Prefer picture and sound over size. AAA Screen 2 is aaa-epiq. Allu Dolby is allu-dolby. INOX Sattva Screen 4 is inox-neck-s4. Prasads PCX is prasads-pcx. Odeon Screen 8 is hyd-inox-odeon-s8.
+           For a film's visits, call {!@actions.show_watch_run}. Dune: Part Three has nine logged watches. Do not add a tenth.
+           For one visit, call {!@actions.show_screening} with the screening id.
+           When sources disagree on a width, state both numbers and do not average them. Prasads PCX is 98.6 ft and 101.6 ft. Never call PCX IMAX.
+           If asked for a seat or a booking id, say the log does not have that. Do not guess.
+           After an action, also say the plainTextFallback text. The card may not render.
+      actions:
+         compare_halls: @actions.compare_halls
+            with auditoriumIdsCsv = ...
+            with aspectRatio = ...
+         show_watch_run: @actions.show_watch_run
+            with film = ...
+         show_screening: @actions.show_screening
+            with screeningId = ...
+   actions:
+      compare_halls:
+         description: "Compare up to three halls to scale, keeping both widths when sources disagree"
+         label: "Compare halls"
+         target: "apex://HallCompareAction"
+         source: "Compare_Halls"
+         inputs:
+            auditoriumIdsCsv: string
+               description: "Up to 3 auditorium ids or names, comma-separated"
+               is_required: True
+            aspectRatio: object
+               description: "Film aspect ratio such as 2.20"
+               complex_data_type_name: "lightning__doubleType"
+               is_required: False
+         outputs:
+            comparison: object
+               description: "Hall comparison card"
+               complex_data_type_name: "c__hallCompare"
+               is_displayable: True
+               filter_from_agent: False
+            plainTextFallback: string
+               description: "Text answer used when the card does not render"
+               is_displayable: True
+               filter_from_agent: False
+      show_watch_run:
+         description: "Show one film's logged visits in watch order"
+         label: "Show watch run"
+         target: "apex://WatchRunAction"
+         source: "Show_Watch_Run"
+         inputs:
+            film: string
+               description: "Title id or film name"
+               is_required: True
+         outputs:
+            watchRun: object
+               description: "Watch run card"
+               complex_data_type_name: "c__watchRun"
+               is_displayable: True
+               filter_from_agent: False
+            plainTextFallback: string
+               description: "Text answer used when the card does not render"
+               is_displayable: True
+               filter_from_agent: False
+      show_screening:
+         description: "Show one logged screening as a redrawn stub"
+         label: "Show screening"
+         target: "apex://ScreeningCardAction"
+         source: "Show_Screening"
+         inputs:
+            screeningId: string
+               description: "Public screening id"
+               is_required: True
+         outputs:
+            screening: object
+               description: "Screening card"
+               complex_data_type_name: "c__screeningCard"
+               is_displayable: True
+               filter_from_agent: False
+            plainTextFallback: string
+               description: "Text answer used when the card does not render"
+               is_displayable: True
+               filter_from_agent: False
+
+subagent off_topic:
+   description: "Politely decline questions that are not about the cinema log"
+   reasoning:
+      instructions: |
+         Say you can only answer from the Talkies screening log, and ask for a hall, a film, or a screening id.

@@ -1,0 +1,5 @@
+{
+  "title": "Watch Run",
+  "description": "Visits for one film, in order",
+  "lightning:type": "@apexClassType/c__WatchRunResponse"
+}
