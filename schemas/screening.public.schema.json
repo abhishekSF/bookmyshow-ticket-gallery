@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://talkies.asmgkr.com/schemas/screening.public.schema.json",
+  "title": "Talkies Public Screening Dataset",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "systemOfRecord",
+    "privacyPolicy",
+    "summary",
+    "screenings"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "systemOfRecord": {
+      "const": "git"
+    },
+    "privacyPolicy": {
+      "type": "string"
+    },
+    "eceoDefinition": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object"
+    },
+    "screenings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "screeningId",
+          "titleId",
+          "title",
+          "date",
+          "datePrecision",
+          "year",
+          "auditoriumId",
+          "venue",
+          "screen",
+          "city",
+          "formatAsShown",
+          "language",
+          "rowZone",
+          "pictureVerdict",
+          "soundVerdict",
+          "evidenceStatus",
+          "sourceType",
+          "watchNumber",
+          "totalWatchesOfTitle",
+          "totalVisitsToAuditorium",
+          "eceoApprovedFilm",
+          "eceoApprovedHall",
+          "eceoBadges"
+        ],
+        "properties": {
+          "screeningId": {
+            "type": "string",
+            "minLength": 4
+          },
+          "titleId": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "datePrecision": {
+            "enum": [
+              "day",
+              "month",
+              "year"
+            ]
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1990,
+            "maximum": 2100
+          },
+          "auditoriumId": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "venue": {
+            "type": "string",
+            "minLength": 1
+          },
+          "screen": {
+            "type": "string",
+            "minLength": 1
+          },
+          "city": {
+            "type": "string",
+            "minLength": 1
+          },
+          "formatAsShown": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "rowZone": {
+            "enum": [
+              "front-rows",
+              "mid-rows",
+              "upper-rows",
+              "lower-balcony",
+              "upper-balcony",
+              "balcony",
+              "recliner",
+              "unknown"
+            ]
+          },
+          "pictureVerdict": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "soundVerdict": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidenceStatus": {
+            "enum": [
+              "confirmed",
+              "claimed"
+            ]
+          },
+          "sourceType": {
+            "enum": [
+              "email_receipt",
+              "physical_ticket",
+              "kiosk_receipt",
+              "sms_confirmation",
+              "m_ticket_screenshot",
+              "shared_link",
+              "manual_log"
+            ]
+          },
+          "watchNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "totalWatchesOfTitle": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "totalVisitsToAuditorium": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eceoApprovedFilm": {
+            "type": "boolean"
+          },
+          "eceoApprovedHall": {
+            "type": "boolean"
+          },
+          "eceoBadges": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "#ECEOApproved",
+                "#ECEOApprovedHall"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
