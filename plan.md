@@ -2,9 +2,11 @@
 
 Sunday 30 Aug 2026. One mailbox. Movie bookings only. Headless 360 writes Ticket__c in a Salesforce Dev Org.
 
+This file is the 30 August plan. Git is now the system of record. Salesforce is a copy that can be rebuilt. The Talkies public log is `data/screenings.public.json`.
+
 ## Why this exists
 
-Abhishek is building a personal theatre-movie gallery from BookMyShow confirmation emails in Gmail. The gallery is a keepsake. Salesforce is the system of record. Sunday runs local extract, local enrichment, posters, and a Headless 360 upsert. No Lightning data entry. No product.
+Abhishek is building a personal theatre-movie gallery from BookMyShow confirmation emails in Gmail. The gallery is a keepsake. On 30 August the plan named Salesforce as the system of record. That was later settled the other way: Git is the record, and Salesforce is a rebuildable copy. Sunday runs local extract, local enrichment, posters, and a Headless 360 upsert. No Lightning data entry. No product.
 
 This is an art-of-possible demo on a real mailbox. Concerts, sports, comedy, and live theatre are scored and skipped, not parsed. Done means one complete ticket on disk, one gallery card, and one Ticket__c row written by code.
 
@@ -109,7 +111,7 @@ Non-movie bookings, live backend, frontend-triggered Ollama, live Salesforce pus
 
 ## Demo narrative
 
-Gmail is the source system. A local Python pipeline extracts movie-ticket data. Ollama enriches messy text locally and never touches factual fields. TMDb supplies poster art. React is the personal experience layer. Salesforce is the system of record, written through Headless 360. Tableau Public optionally visualizes a stripped CSV.
+Gmail is the source system. A local Python pipeline extracts movie-ticket data. Ollama enriches messy text locally and never touches factual fields. TMDb supplies poster art. React is the personal experience layer. Git is the system of record. Salesforce, when used, is written through Headless 360 and can be rebuilt. Tableau Public optionally visualizes a stripped CSV.
 
 ## Risks
 

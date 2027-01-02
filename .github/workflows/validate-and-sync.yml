@@ -1,0 +1,161 @@
+name: Public data gate and Salesforce sync
+
+# No path filters: public data also changes through the scraper, the gallery,
+# the context docs and generated seeds, and a skipped gate looks like a pass.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Loads the org the first time, or again after a rebuild, without a data change.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a PR replaces its old run. Runs on main never cancel each other.
+concurrency:
+  group: gate-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  validate-public-data:
+    name: Privacy and allow-list gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check the screening dataset
+        run: python scripts/validate_public_data.py data/screenings.public.json
+      - name: Check every other public file
+        if: ${{ !cancelled() }}
+        run: python scripts/check_public_files.py
+      - name: Test the gate against bad data
+        if: ${{ !cancelled() }}
+        run: |
+          pip install --quiet -r scripts/requirements-test.txt
+          python -m pytest scripts/tests -q
+
+  test-pipeline:
+    name: Ticket pipeline tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r requirements.txt
+        working-directory: python-scraper
+      - run: python -m pytest -q
+        working-directory: python-scraper
+
+  build-gallery:
+    name: Gallery build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: react-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+
+  # Secrets cannot be read in a job-level `if`, so this job turns "is the org set
+  # up?" into outputs. Until SF_PLAYGROUND_AUTH_URL exists, both Salesforce jobs
+  # are skipped and the run stays green. It must be a repository secret: this job
+  # names no environment, so it cannot see an environment secret.
+  salesforce-plan:
+    name: Decide what Salesforce needs
+    needs: [validate-public-data, test-pipeline, build-gallery]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      metadata: ${{ steps.plan.outputs.metadata }}
+      data: ${{ steps.plan.outputs.data }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: plan
+        env:
+          SFDX_AUTH_URL: ${{ secrets.SF_PLAYGROUND_AUTH_URL }}
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -z "$SFDX_AUTH_URL" ]; then
+            echo "SF_PLAYGROUND_AUTH_URL is not set. Skipping Salesforce." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          changed() {
+            [ "$EVENT" = workflow_dispatch ] || ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- "$@"
+          }
+          if [ -d sf-playground/force-app ] && changed sf-playground/force-app; then
+            echo "metadata=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -f sf-playground/scripts/sync_to_salesforce.py ] \
+            && changed data/screenings.public.json sf-playground/scripts; then
+            echo "data=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy-salesforce-metadata:
+    name: Deploy Salesforce metadata
+    needs: salesforce-plan
+    if: needs.salesforce-plan.outputs.metadata == 'true'
+    runs-on: ubuntu-latest
+    environment: salesforce-playground
+    concurrency:
+      group: salesforce-metadata
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Salesforce CLI
+        run: npm install -g @salesforce/cli
+      - name: Authenticate Salesforce Playground Org
+        env:
+          SFDX_AUTH_URL: ${{ secrets.SF_PLAYGROUND_AUTH_URL }}
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/auth.txt"' EXIT
+          printf '%s' "$SFDX_AUTH_URL" > "$RUNNER_TEMP/auth.txt"
+          sf org login sfdx-url --sfdx-url-file "$RUNNER_TEMP/auth.txt" --alias sf-playground --set-default
+      - name: Deploy SFDX Metadata
+        working-directory: sf-playground
+        run: sf project deploy start --target-org sf-playground --wait 15
+      - name: Publish Experience Cloud LWR Site (only on UI changes)
+        run: sf community publish --name "Talkies Showcase" --target-org sf-playground
+
+  sync-salesforce-data:
+    name: Upsert public records to Salesforce
+    needs: [salesforce-plan, deploy-salesforce-metadata]
+    # Runs when the deploy had nothing to do, but not when it failed.
+    if: >-
+      !cancelled()
+      && needs.salesforce-plan.outputs.data == 'true'
+      && contains(fromJSON('["success", "skipped"]'), needs.deploy-salesforce-metadata.result)
+    runs-on: ubuntu-latest
+    environment: salesforce-playground
+    concurrency:
+      group: salesforce-data
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install Salesforce CLI
+        run: npm install -g @salesforce/cli
+      - name: Generate Bulk Upsert CSVs from screenings.public.json
+        run: python sf-playground/scripts/sync_to_salesforce.py data/screenings.public.json sf-playground/dist_csv
+      - name: Authenticate Salesforce Playground Org
+        env:
+          SFDX_AUTH_URL: ${{ secrets.SF_PLAYGROUND_AUTH_URL }}
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/auth.txt"' EXIT
+          printf '%s' "$SFDX_AUTH_URL" > "$RUNNER_TEMP/auth.txt"
+          sf org login sfdx-url --sfdx-url-file "$RUNNER_TEMP/auth.txt" --alias sf-playground --set-default
+      - name: Upsert Movies, Auditoriums, and Screenings
+        run: |
+          sf data upsert bulk --sobject Movie__c --file sf-playground/dist_csv/movies.csv --external-id Title_Id__c --target-org sf-playground --wait 10
+          sf data upsert bulk --sobject Auditorium__c --file sf-playground/dist_csv/auditoriums.csv --external-id Auditorium_Id__c --target-org sf-playground --wait 10
+          sf data upsert bulk --sobject Screening__c --file sf-playground/dist_csv/screenings.csv --external-id Screening_Id__c --target-org sf-playground --wait 10

@@ -19,7 +19,7 @@ scope: cross-ai-alignment-and-fact-reconciliation
 decisions_locked_by_owner:
   - System of record is Git; Salesforce is a rebuildable downstream projection.
   - Screening unit is 1 row per film per show; Confirmed and Claimed visits count in headline totals with visible badges; Planned visits do not count.
-  - Rewatch recommendation tag (#ASMGKReceo — spelling to confirm vs #ASMGKRReco) is computed dynamically when totalWatchesOfTitle >= 2.
+  - Rewatch seal is #ECEOApproved, computed dynamically when totalWatchesOfTitle >= 2. ECEO means Executive Cinema Experience Officer.
   - Public allow-list fields locked (screeningId, titleId, auditoriumId, date, formatAsShown, rowZone, pictureVerdict, soundVerdict, evidenceStatus, sourceType, rewatchTag). Show time, price, and companions stay private; booking IDs, exact seats, QR, phone, email, and raw scans are never stored in Git.
   - Approved moving bookmyshow-ticket-gallery/react-app/public/tickets.json out of public folder via PR.
 
@@ -56,10 +56,8 @@ artifacts_generated:
   - screenings.public.json (ready for /data/screenings.public.json — passed automated zero-PII allow-list gate)
 
 open_decisions_for_owner:
-  - Confirm front-door split: static asmgkr.com/cinema (Talkies) + thin LWR Agentforce demo on talkies.asmgkr.com, vs LWR-only primary runtime.
-  - Confirm hall-spec ownership: bada-screen owns canonical measurements & IDs; screening verdicts live in separate observation fields.
-  - Confirm exact hashtag spelling: #ASMGKReceo vs #ASMGKRReco.
-  - Confirm whether to add the Prasads Screen 1 Digger rewatch mentioned on X and resolve the 2 pending Odyssey BMS links.
+  - Later settled the same day: Talkies and the Salesforce playground are separate products; bada-screen owns hall ids and measurements; ECEO is Executive Cinema Experience Officer.
+  - Still open: whether to add the Prasads Screen 1 Digger rewatch mentioned on X, and the 2 pending Odyssey BMS links.
 
 next_action:
   - Owner confirms the 3 open decisions above.
@@ -96,3 +94,28 @@ next_action:
   - Confirm preferred primary hashtag variant (#ECEOApproved vs #ASMGKRApproved) and whether to include the X-referenced Prasads Screen 1 Digger rewatch.
   - Execute Phase 0 PR: move bookmyshow-ticket-gallery/react-app/public/tickets.json out of public folder and commit /context/ + /data/screenings.public.json.
 ```
+
+```yaml
+date: 2027-01-02
+agent: grok (Talkies data foundation)
+scope: public-dataset-gate
+decisions_applied:
+  - Git is the record. Confirmed and Claimed rows count. Planned rows never count.
+  - ECEO means Executive Cinema Experience Officer.
+  - City is public. Talkies and the Salesforce playground are separate products.
+  - bada-screen owns hall ids. Where that repo already had an id for the same hall, the dataset now uses it.
+privacy_edits:
+  - Removed a companion phrase and a row phrase from two verdicts.
+  - Removed exact seats, a booking-link token and a show-slot marker from the handoff log and one screening id.
+  - Left a private slogan out of VISION.md.
+counts_recomputed_from_rows:
+  - 122 screenings, 109 confirmed, 13 claimed, 100 titles.
+  - 82 screenings and 61 titles in 2026. 26 visits at Prasads Screen 6, 25 of them PCX, 39 across all six Prasads screens.
+  - 9 Dune: Part Three watches on 8 screens. 2 confirmed 4DX visits. 8 ECEO films and 16 ECEO halls.
+  - These match the locked totals. No row was changed to make a total fit.
+gate:
+  - scripts/validate_public_data.py recomputes every count, watch number and ECEO flag from the rows.
+  - scripts/check_public_files.py checks the other public files.
+  - Salesforce jobs stay skipped until the org secret exists.
+```
+

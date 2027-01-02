@@ -8,13 +8,15 @@
     "generatedAt",
     "systemOfRecord",
     "privacyPolicy",
+    "eceoDefinition",
     "summary",
     "screenings"
   ],
-  "additionalProperties": true,
+  "additionalProperties": false,
   "properties": {
     "schemaVersion": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+-public$"
     },
     "generatedAt": {
       "type": "string",
@@ -30,7 +32,87 @@
       "type": "string"
     },
     "summary": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalScreenings",
+        "confirmedScreenings",
+        "claimedScreenings",
+        "uniqueTitles",
+        "byYear",
+        "prasadsScreen6Total",
+        "prasadsPCXOnly",
+        "eceoApprovedFilms",
+        "eceoApprovedHallsCount",
+        "topEceoApprovedHalls"
+      ],
+      "properties": {
+        "totalScreenings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confirmedScreenings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "claimedScreenings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uniqueTitles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byYear": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^\\d{4}(-\\d{4})?$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "prasadsScreen6Total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "prasadsPCXOnly": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eceoApprovedFilms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "eceoApprovedHallsCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "topEceoApprovedHalls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "auditoriumId",
+              "visits"
+            ],
+            "properties": {
+              "auditoriumId": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "visits": {
+                "type": "integer",
+                "minimum": 2
+              }
+            }
+          }
+        }
+      }
     },
     "screenings": {
       "type": "array",

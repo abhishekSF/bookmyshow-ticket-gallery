@@ -30,18 +30,22 @@ Do **not** collapse the consumer app and the Salesforce portfolio demo into one 
 ## 3. Non-Negotiable Principles (Locked 2027-01-02)
 1. **Git is the System of Record.** Every frontend (`talkies.asmgkr.com`) and Salesforce org rebuilds cleanly from canonical Git JSON and attributed spec files.
 2. **Proofread & Challenge — Never Alter Published Specs.** Existing published measurements in `bada-screen` and external directories are never silently overwritten. We proofread, verify, challenge discrepancies with evidence, and display competing claims side-by-side (e.g., Prasads PCX `98.6 ft` vs. `101.6 ft`) with citations and `checkedAt` dates. Never call PCX "IMAX."
-3. **Separate Picture, Sound, and Row Zone.** A single star rating destroys theatrical nuance. Store picture verdict, sound verdict, and row zone separately from physical hall specs.
-4. **Privacy by Absence (Not Prompt Promises).** Personal Gmail is never connected via broad OAuth to Salesforce or GitHub. Sensitive fields (booking refs, exact seats, QR codes, prices, show times, companions, phone/email) never enter the public repo or Salesforce org.
+3. **Separate Picture, Sound, and Row Zone.** A single star rating destroys theatrical nuance. Store picture verdict, sound verdict, and row zone separately from physical hall specs. Whether the lights stayed off through the credits is part of that observation, not a hall spec.
+4. **Privacy by Absence (Not Prompt Promises).** Personal Gmail is never connected via broad OAuth to Salesforce or GitHub. Sensitive fields (booking refs, exact seats, QR codes, prices, show times, companions, phone/email) never enter the public repo or Salesforce org. City is public.
 5. **Copyright-Safe Community Sharing (`talkies.asmgkr.com`).** Community posts focus on reviews, scene discussions, auditorium feedback, redrawn non-PII ticket stubs, and original/non-copyrighted photography (lobby/marquee shots, scale graphics)—never pirated clips or copyrighted stills.
+6. **What counts.** One row is one film at one show. Confirmed and Claimed visits both count in headline totals, with the evidence badge visible. Planned visits never count.
+7. **Hall ids.** `bada-screen` owns hall ids and measurements. This project links to those ids and does not invent a second id for a hall that already has one.
+8. **Data 360.** Never connect Data 360 to a repository that receives private ticket intake. Add Hybrid Search only after a dedicated public knowledge repo has at least 20 attributed hall or verdict documents.
 
 ---
 
 ## 4. Brand Signatures & Hashtag System (Locked 2027-01-02)
 - **`#WatchWithASMGKR`** — Active cinema-going & community discovery tag (new releases, theater runs, X Spaces, community threads).
-- **ECEO — *Executive Cinema Experience Officer*** — Abhishek's signature personal persona/pun for repeat-validated cinema quality.
+- **ECEO — *Executive Cinema Experience Officer*** — a deliberate personal pun, not a typo for "reco". It marks repeat-validated cinema quality.
 - **Dynamic ECEO Seal (`#ECEOApproved`):** Awarded automatically by data rules (never hardcoded by hand) when:
-  - **Film Seal:** `totalWatchesOfTitle >= 2` (currently 8 films, led by *Dune: Part Three* at 9x).
-  - **Hall Seal:** `totalVisitsToAuditorium >= 2` on a verified auditorium (currently 16 halls, led by Prasads PCX at 26 visits).
+  - **Film Seal:** `totalWatchesOfTitle >= 2` (currently 8 films, led by *Dune: Part Three* at 9x). Tooltip: "Executive Cinema Experience Officer — Earned by going back a second time."
+  - **Hall Seal:** `totalVisitsToAuditorium >= 2` on a verified auditorium (currently 16 halls, led by Prasads PCX at 26 visits). Tooltip: "Executive Cinema Experience Officer — Earned by returning to this hall."
+  - Community equivalents on Talkies: "Went Back" for a repeat film, "Regular" for a repeat hall.
   - Paired on social/editorial posts with `#WatchWithASMGKR` and `#ECEOApproved` (or `#ASMGKRApproved` for casual drops).
 
 ---

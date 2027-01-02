@@ -21,26 +21,33 @@ Unifies `bada-screen` and `bookmyshow-ticket-gallery` across both `talkies.asmgk
 | `--status-verified` | `#78B89A` | Confirmed ticket evidence / proofread specs |
 | `--status-disputed` | `#D6AD68` | Challenged/conflicting measurements (`98.6 ft` vs `101.6 ft`) / Claimed visits |
 
+Type:
+- **Display:** editorial serif for flagship stories.
+- **UI:** clean grotesque sans (Inter / SF Pro).
+- **Metrics:** tabular monospace for widths, aspect ratios, dates and row zones.
+
 ---
 
 ## 2. The ECEO Seal (Executive Cinema Experience Officer)
 A clean typographic stamp rendered in `--accent-amber` (`#C9A66B`) with subtle 1px border — never loud stickers:
 - **Film Seal (`ECEO APPROVED · 2×+`):** Appears automatically on any film watched 2 or more times in theaters.
 - **Hall Seal (`ECEO APPROVED HALL · Nx`):** Appears automatically on any verified auditorium visited 2 or more times.
-- **Micro-copy tooltip:** *"Executive Cinema Experience Officer — Earned by going back a second time."*
+- **Film tooltip:** *"Executive Cinema Experience Officer — Earned by going back a second time."*
+- **Hall tooltip:** *"Executive Cinema Experience Officer — Earned by returning to this hall."*
+- **On Talkies, the same idea for other people:** "Went Back" and "Regular".
 
 ---
 
 ## 3. Two Front-Door Layouts
 ### A. `talkies.asmgkr.com` (Consumer Product & Community App)
-1. **Hero:** *Arrakis, To Scale* — 9 watches of *Dune: Part Three* across 8 screens drawn to shared physical scale with a 6-ft human figure.
-2. **Screen Finder & True-Scale Compare:** Filter Hyderabad halls by Picture, Sound, Scale, or Metro Walking Distance (from nearest station exit; never personal home coordinates). Surface proofread/challenged specs transparently.
-3. **Stacked Poster Archive & Redrawn Stubs:** 1 poster per unique title (repeats stack with watch count + ECEO seal). Zero raw QR scans; typographic stubs show Date, Hall, Format as Shown, Row Zone, Evidence Badge, and separate Picture/Sound verdicts.
-4. **Community Experience Feed:** User reviews, theatrical experience logs (picture/sound/lights-at-credits), favorite-scene discussions, and copyright-safe lobby/marquee sharing.
+1. **Hero:** *Arrakis, To Scale* — 9 watches of *Dune: Part Three* across 8 screens drawn to shared physical scale with a 6-ft human figure and a 2.20:1 active-image overlay.
+2. **Pick a Screen:** Filter Hyderabad halls by Picture, Sound, Scale, or Metro Walking Distance (from nearest station exit; never personal home coordinates). Surface proofread/challenged specs transparently.
+3. **Stacked Poster Archive & Redrawn Stubs:** 1 poster per unique `titleId` (100 titles). Repeats stack with a count and the ECEO seal, and fan out on click. Zero raw QR scans; typographic stubs show Date, Hall, Format as Shown, Row Zone, Evidence Badge, and separate Picture/Sound verdicts.
+4. **Community Experience Feed:** User reviews, theatrical experience logs (picture/sound/lights-at-credits), spoiler-gated favorite-scene discussions, and copyright-safe lobby/marquee sharing.
 
 ### B. Salesforce Experience Cloud LWR + Agentforce Showcase (Architecture Playground)
 - Consumes the exact same color tokens and `screenings.public.json` projection.
-- **Under the Hood Architecture Panel:** Visualizes the privacy-isolated ingestion boundary, path-aware GitOps sync, and Privacy by Absence schema.
+- **Under the Hood:** Visualizes the privacy-isolated ingestion boundary, path-aware GitOps sync, Privacy by Absence, and an "Ask the Log" co-pilot.
 - **Agentforce Custom Lightning Types (Enhanced Chat v2):**
   1. `hallCompare` *(Ship First)* — 2–3 screens to scale, proofread/challenged spec chips, ECEO Hall seal, picture/sound verdicts, row zone, citations.
   2. `watchRun` *(Ship Second)* — Longitudinal repeat-watch timeline (e.g., *Dune: Part Three* 9x).
