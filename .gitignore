@@ -25,6 +25,9 @@ python-scraper/data/*
 # Old home of the full records. Only gallery.json belongs in public/
 react-app/public/tickets.json
 
+# Raw tickets, photos and notes waiting for review. Never public
+private_intake/
+
 # Node / Vite
 node_modules/
 react-app/dist/

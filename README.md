@@ -7,6 +7,11 @@ Spec: [`plan.md`](plan.md).
 ## Layout
 
 - `python-scraper/` — fetch, filter, parse, enrich, posters, export, export-gallery, dry-run, upsert
+- `data/screenings.public.json` — the Talkies public log. Git is the record. City is public here.
+- `context/` — vision, design system and the handoff log
+- `schemas/screening.public.schema.json` — allow-list for that log
+- `scripts/validate_public_data.py` — recomputes counts and rejects private values
+- `scripts/check_public_files.py` — checks the other public files
 - `react-app/` — read-only gallery
 - `shared-config/ticket_helpers.py` — record shape, IST dates, Salesforce payload
 - `shared-config/public_tickets.py` — the allow-list for public fields
@@ -134,6 +139,17 @@ pytest tests -q
 ```
 
 The lock tests prove: ISO includes `+05:30`, a dateless year is not filled from Gmail received time, and `--confirm` refuses `complete: false`. The public export tests prove that unknown fields and shows dated today or later cannot reach `gallery.json`, and that full records only go to private paths.
+
+Talkies public log:
+
+```bash
+python scripts/validate_public_data.py data/screenings.public.json
+python scripts/check_public_files.py
+pip install -r scripts/requirements-test.txt
+python -m pytest scripts/tests -q
+```
+
+The gallery allow-list above is unchanged: `gallery.json` still leaves city out. The Talkies log includes city, because that was settled separately.
 
 ## Secrets
 
