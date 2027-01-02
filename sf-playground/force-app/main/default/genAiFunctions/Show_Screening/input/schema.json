@@ -1,0 +1,14 @@
+{
+  "required": ["screeningId"],
+  "unevaluatedProperties": false,
+  "properties": {
+    "screeningId": {
+      "title": "screeningId",
+      "description": "Public screening id",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

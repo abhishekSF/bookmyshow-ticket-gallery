@@ -1,0 +1,21 @@
+{
+  "required": ["auditoriumIdsCsv"],
+  "unevaluatedProperties": false,
+  "properties": {
+    "auditoriumIdsCsv": {
+      "title": "auditoriumIdsCsv",
+      "description": "Up to 3 auditorium ids or names, comma-separated",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": true
+    },
+    "aspectRatio": {
+      "title": "aspectRatio",
+      "description": "Film aspect ratio, default 2.20",
+      "lightning:type": "lightning__numberType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

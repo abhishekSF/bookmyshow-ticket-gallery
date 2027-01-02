@@ -1,0 +1,34 @@
+<template>
+    <section class="talkies-card">
+        <p class="eyebrow">TALKIES · {aspectLabel}</p>
+        <h3 class="headline">{title}</h3>
+        <template for:each={halls} for:item="hall">
+            <article key={hall.key} class="hall-row">
+                <div class="venue">{hall.venueName}</div>
+                <div class="screen">{hall.screenName}</div>
+                <div class="width">{hall.widthDisplay}</div>
+                <template if:true={hall.disputedNote}>
+                    <div class="note">{hall.disputedNote}</div>
+                </template>
+                <template if:true={hall.imaxNote}>
+                    <div class="note">{hall.imaxNote}</div>
+                </template>
+                <template if:true={hall.hasBar}>
+                    <div class="bar-track" role="img" aria-label={hall.activeLabel}>
+                        <div class="bar-fill" style={hall.barStyle}></div>
+                    </div>
+                    <div class="screen">{hall.activeLabel}</div>
+                </template>
+                <div class="screen">{hall.projectionTech} · {hall.audioSystem}</div>
+                <template if:true={hall.latestPictureVerdict}>
+                    <div>Picture: {hall.latestPictureVerdict}</div>
+                </template>
+                <template if:true={hall.latestSoundVerdict}>
+                    <div>Sound: {hall.latestSoundVerdict}</div>
+                </template>
+                <div class="cite">{hall.sourceCitation} · checked {hall.checkedAt}</div>
+            </article>
+        </template>
+        <p class="fallback">{fallback}</p>
+    </section>
+</template>

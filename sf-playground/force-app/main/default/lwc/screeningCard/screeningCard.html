@@ -1,0 +1,19 @@
+<template>
+    <section class="talkies-card">
+        <p class="eyebrow">TALKIES · SCREENING</p>
+        <template if:true={found}>
+            <h3 class="headline">{title}</h3>
+            <div class="screen">{value.watchDate} · watch {value.watchNumber}</div>
+            <div class="venue">{hall}</div>
+            <div class="screen">{value.formatAsShown} · {value.language}</div>
+            <div class="screen">Row zone {value.rowZone} · {value.evidenceStatus}</div>
+            <template if:true={value.pictureVerdict}>
+                <div>Picture: {value.pictureVerdict}</div>
+            </template>
+            <template if:true={value.soundVerdict}>
+                <div>Sound: {value.soundVerdict}</div>
+            </template>
+        </template>
+        <p class="fallback">{fallback}</p>
+    </section>
+</template>

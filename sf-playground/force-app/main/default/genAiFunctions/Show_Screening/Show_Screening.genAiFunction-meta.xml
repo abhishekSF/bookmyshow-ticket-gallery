@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Show one logged visit as a redrawn stub.</description>
+    <developerName>Show_Screening</developerName>
+    <invocationTarget>ScreeningCardAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Show_Screening</localDeveloperName>
+    <masterLabel>Show Screening</masterLabel>
+    <progressIndicatorMessage>Reading the log...</progressIndicatorMessage>
+</GenAiFunction>

@@ -1,0 +1,124 @@
+{
+  "idAliases": {
+    "hyd-devi-70mm": "devi-70mm"
+  },
+  "halls": [
+    {
+      "auditoriumId": "prasads-pcx",
+      "widthFtPrimary": 98.6,
+      "widthFtCompeting": 101.6,
+      "specStatus": "disputed",
+      "projectionTech": "Dual 4K Laser (PCX)",
+      "audioSystem": "Dolby Atmos",
+      "bestRowZone": "mid-rows",
+      "metroStation": "Khairatabad",
+      "metroWalkMeters": 950,
+      "sourceCitation": "bada-screen / hyderabadtheatres.com (competing 101.6 ft report retained without averaging)",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "auditoriumId": "prasads-hdr",
+      "widthFtPrimary": null,
+      "widthFtCompeting": null,
+      "specStatus": "reported",
+      "projectionTech": "HDR by Barco",
+      "audioSystem": "Dolby Atmos",
+      "bestRowZone": "mid-rows",
+      "metroStation": "Khairatabad",
+      "metroWalkMeters": 950,
+      "sourceCitation": "bada-screen",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "auditoriumId": "aaa-epiq",
+      "widthFtPrimary": 30.0,
+      "widthFtCompeting": null,
+      "specStatus": "reported",
+      "projectionTech": "EPIQ Luxon LED",
+      "audioSystem": "Dolby Atmos",
+      "bestRowZone": "mid-rows",
+      "metroStation": "Ameerpet",
+      "metroWalkMeters": 350,
+      "sourceCitation": "bada-screen",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "auditoriumId": "hyd-inox-odeon-s8",
+      "widthFtPrimary": null,
+      "widthFtCompeting": null,
+      "specStatus": "reported",
+      "projectionTech": "2K Laser / ScreenX",
+      "audioSystem": "DTS:X",
+      "bestRowZone": "mid-rows",
+      "metroStation": "Chikkadpally",
+      "metroWalkMeters": 400,
+      "sourceCitation": "First-person verification (Dec 2026); missing from current bada-screen snapshot",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "auditoriumId": "allu-dolby",
+      "widthFtPrimary": null,
+      "widthFtCompeting": null,
+      "specStatus": "reported",
+      "projectionTech": "Dolby Vision Dual Laser",
+      "audioSystem": "Dolby Atmos",
+      "bestRowZone": "mid-rows",
+      "metroStation": null,
+      "metroWalkMeters": null,
+      "sourceCitation": "bada-screen",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "auditoriumId": "shiva-ganga",
+      "widthFtPrimary": null,
+      "widthFtCompeting": null,
+      "specStatus": "reported",
+      "projectionTech": "4K Laser",
+      "audioSystem": "64-Channel Dolby Atmos",
+      "bestRowZone": "mid-rows",
+      "metroStation": "Dilsukhnagar",
+      "metroWalkMeters": 500,
+      "sourceCitation": "bada-screen / Mythri launch specs",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "auditoriumId": "art-epiq",
+      "widthFtPrimary": null,
+      "widthFtCompeting": null,
+      "specStatus": "reported",
+      "projectionTech": "EPIQ 4K Laser",
+      "audioSystem": "Dolby Atmos",
+      "bestRowZone": "mid-rows",
+      "metroStation": null,
+      "metroWalkMeters": null,
+      "sourceCitation": "bada-screen",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "auditoriumId": "inox-neck-s4",
+      "widthFtPrimary": 48.0,
+      "widthFtCompeting": null,
+      "specStatus": "reported",
+      "projectionTech": "4K Laser",
+      "audioSystem": "Dolby Atmos",
+      "bestRowZone": "mid-rows",
+      "metroStation": "Musheerabad",
+      "metroWalkMeters": 900,
+      "sourceCitation": "bada-screen",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "auditoriumId": "hyd-devi-70mm",
+      "widthFtPrimary": 81.0,
+      "widthFtCompeting": null,
+      "specStatus": "reported",
+      "projectionTech": "4K Laser",
+      "audioSystem": "Dolby Atmos",
+      "bestRowZone": "upper-balcony",
+      "metroStation": "RTC X Roads",
+      "metroWalkMeters": 250,
+      "sourceCitation": "bada-screen",
+      "checkedAt": "2026-12-29"
+    }
+  ]
+}

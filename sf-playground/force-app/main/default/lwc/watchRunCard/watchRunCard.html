@@ -1,0 +1,18 @@
+<template>
+    <section class="talkies-card">
+        <p class="eyebrow">TALKIES · WATCH RUN</p>
+        <h3 class="headline">{title}</h3>
+        <p class="screen">{countLabel}</p>
+        <ol class="stops">
+            <template for:each={stops} for:item="stop">
+                <li key={stop.key} class="hall-row">
+                    <div class="venue">Watch {stop.watchNumber} · {stop.watchDate}</div>
+                    <div class="screen">{stop.hall}</div>
+                    <div class="screen">{stop.formatAsShown} · {stop.rowZone} · {stop.evidenceStatus}</div>
+                    <div>{stop.line}</div>
+                </li>
+            </template>
+        </ol>
+        <p class="fallback">{fallback}</p>
+    </section>
+</template>

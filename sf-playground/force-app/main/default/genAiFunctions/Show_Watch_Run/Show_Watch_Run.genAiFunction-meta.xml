@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>List one film visits in watch order.</description>
+    <developerName>Show_Watch_Run</developerName>
+    <invocationTarget>WatchRunAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Show_Watch_Run</localDeveloperName>
+    <masterLabel>Show Watch Run</masterLabel>
+    <progressIndicatorMessage>Reading the log...</progressIndicatorMessage>
+</GenAiFunction>

@@ -1,0 +1,11 @@
+{
+  "name": "talkies-sf-playground",
+  "private": true,
+  "scripts": {
+    "test:unit": "sfdx-lwc-jest",
+    "test:sync": "python3 scripts/test_sync_csv.py"
+  },
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "^8.0.2"
+  }
+}

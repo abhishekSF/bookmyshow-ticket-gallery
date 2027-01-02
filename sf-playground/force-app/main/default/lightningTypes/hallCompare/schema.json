@@ -1,0 +1,5 @@
+{
+  "title": "Hall Compare",
+  "description": "Hall comparison card",
+  "lightning:type": "@apexClassType/c__HallCompareResponse"
+}
