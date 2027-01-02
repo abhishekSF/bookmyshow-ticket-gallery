@@ -1,0 +1,871 @@
+{
+  "about": "Hall specs keyed by the auditoriumId in data/screenings.public.json. The eight Dune: Part Three halls use the figures in bada-screen PR #2. Other halls use the project metadata where it has a row, and bada-screen main otherwise. Widths are never averaged or filled in. A hall with no width is shown as width unverified.",
+  "source": {
+    "repo": "https://github.com/abhishekSF/bada-screen",
+    "commit": "43eca72",
+    "duneHalls": "https://github.com/abhishekSF/bada-screen/pull/2 at f3d5670"
+  },
+  "halls": {
+    "prasads-pcx": {
+      "listedAs": "Prasads Multiplex, Screen 6 (PCX)",
+      "widths": [
+        {
+          "ft": 98.6,
+          "source": "Hyderabad Theatres, Screen 6 (PCX) page and specs table. Charted size.",
+          "url": "https://www.hyderabadtheatres.com/screen/prasads-multiplex-screen-6-pcx/",
+          "checked": "2027-01-02"
+        },
+        {
+          "ft": 101.6,
+          "source": "Also claimed: @_g10draw on X, 19 April 2026, curved panel",
+          "url": "https://x.com/_g10draw/status/2045758939489607807",
+          "checked": "2027-01-02"
+        }
+      ],
+      "height": {
+        "ft": 64,
+        "basis": "published"
+      },
+      "shape": "1.54:1",
+      "projector": "Dual 4K Laser (PCX)",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "bada-screen PR #2 (abhishekSF/bada-screen), not merged yet",
+        "url": "https://github.com/abhishekSF/bada-screen/pull/2",
+        "checked": "2027-01-02"
+      },
+      "notes": [
+        "The chart uses 98.6 × 64 ft. 101.6 ft is also claimed, and both are drawn side by side. Neither is averaged.",
+        "One viewer wrote that the panel is 101.6 ft and 98.6 ft is what shows, because part of it curls behind the frame. Prasads has not confirmed this.",
+        "PCX is Prasads’ own large format."
+      ],
+      "status": "disputed",
+      "metro": {
+        "station": "Khairatabad",
+        "walkMeters": 950
+      }
+    },
+    "devi-70mm": {
+      "listedAs": "Devi 70MM, Devi 70MM",
+      "widths": [
+        {
+          "ft": 81.0,
+          "source": "bada-screen",
+          "url": null,
+          "checked": "2026-12-29"
+        },
+        {
+          "ft": 83,
+          "source": "bada-screen / Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": null,
+      "shape": "2.39:1",
+      "projector": "4K Laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "bada-screen",
+        "url": null,
+        "checked": "2026-12-29"
+      },
+      "notes": [
+        "Visually acceptable large hall; lower-balcony audio sounded muffled/boomy on Dec 29 King screening.",
+        "bada-screen, from the Hyderabad Theatres specs table read November 2026, lists Devi 70MM at 83 ft. The two figures are shown side by side and not averaged."
+      ],
+      "status": "disputed",
+      "metro": {
+        "station": "RTC X Roads",
+        "walkMeters": 250
+      }
+    },
+    "shiva-ganga": {
+      "listedAs": "Mythri Shiva Ganga, Screen 1 (Ganga)",
+      "widths": [
+        {
+          "ft": 66.8,
+          "source": "Hyderabad Theatres specs table, as listed in bada-screen",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 27.9,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K Laser",
+      "audio": "64-Channel Dolby Atmos",
+      "source": {
+        "name": "bada-screen PR #2 (abhishekSF/bada-screen), not merged yet",
+        "url": "https://github.com/abhishekSF/bada-screen/pull/2",
+        "checked": "2027-01-02"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": {
+        "station": "Dilsukhnagar",
+        "walkMeters": 500
+      }
+    },
+    "prasads-s2": {
+      "listedAs": "Prasads Multiplex, Screen 2",
+      "widths": [
+        {
+          "ft": 55,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 23,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K xenon",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "art-s2": {
+      "listedAs": "ART Cinemas, Screen 2",
+      "widths": [
+        {
+          "ft": 43,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 18,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "2K laser",
+      "audio": "Dolby 7.1",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "aparna-sham-s5": {
+      "listedAs": "Aparna Cinemas Shamshabad, Screen 5",
+      "widths": [
+        {
+          "ft": 60,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 25.1,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "allu-dolby": {
+      "listedAs": "Allu Cinemas, Dolby Cinema",
+      "widths": [
+        {
+          "ft": 75,
+          "source": "Hyderabad Theatres, Dolby Cinema page",
+          "url": "https://www.hyderabadtheatres.com/screen/allu-cinemas-dolby-cinema-screen-1/",
+          "checked": "2027-01-02"
+        }
+      ],
+      "height": {
+        "ft": 40,
+        "basis": "published"
+      },
+      "shape": "1.85:1",
+      "projector": "Dolby Vision Dual Laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "bada-screen PR #2 (abhishekSF/bada-screen), not merged yet",
+        "url": "https://github.com/abhishekSF/bada-screen/pull/2",
+        "checked": "2027-01-02"
+      },
+      "notes": [
+        "The width is 75 ft in both readings. The height was printed as 40 ft in November 2026 and as 40.5 ft now. Both are shown.",
+        "75 ÷ 1.85 is 40.5 ft."
+      ],
+      "status": "reported",
+      "metro": null,
+      "heights": [
+        {
+          "ft": 40,
+          "source": "Hyderabad Theatres, Dolby Cinema page as read in November 2026",
+          "checked": "2026-11"
+        },
+        {
+          "ft": 40.5,
+          "source": "The same page now prints 40.5 ft",
+          "checked": "2027-01-02"
+        }
+      ]
+    },
+    "prasads-hdr": {
+      "listedAs": "Prasads Multiplex, Screen 4 (HDR by Barco)",
+      "widths": [
+        {
+          "ft": 59.2,
+          "source": "Hyderabad Theatres specs table, as listed in bada-screen",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 31.3,
+        "basis": "published"
+      },
+      "shape": "1.89:1",
+      "projector": "HDR by Barco",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "bada-screen PR #2 (abhishekSF/bada-screen), not merged yet",
+        "url": "https://github.com/abhishekSF/bada-screen/pull/2",
+        "checked": "2027-01-02"
+      },
+      "notes": [
+        "bada-screen’s catalogue also cites this size against Screen 3. Both halls are listed at 59.2 × 31.3 ft."
+      ],
+      "status": "reported",
+      "metro": {
+        "station": "Khairatabad",
+        "walkMeters": 950
+      }
+    },
+    "inox-neck-s4": {
+      "listedAs": "INOX Sattva Necklace Mall, Screen 4",
+      "widths": [
+        {
+          "ft": 48,
+          "source": "Hyderabad Theatres specs table, as listed in bada-screen",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 20.1,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K Laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "bada-screen PR #2 (abhishekSF/bada-screen), not merged yet",
+        "url": "https://github.com/abhishekSF/bada-screen/pull/2",
+        "checked": "2027-01-02"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": {
+        "station": "Musheerabad",
+        "walkMeters": 900
+      }
+    },
+    "aaa-epiq": {
+      "listedAs": "AAA Cinemas, Screen 2 (EPIQ LED)",
+      "widths": [
+        {
+          "ft": 30,
+          "source": "Hyderabad Theatres specs table, as listed in bada-screen",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 15.9,
+        "basis": "calculated"
+      },
+      "shape": "1.89:1",
+      "projector": "EPIQ Luxon LED",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "bada-screen PR #2 (abhishekSF/bada-screen), not merged yet",
+        "url": "https://github.com/abhishekSF/bada-screen/pull/2",
+        "checked": "2027-01-02"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": {
+        "station": "Ameerpet",
+        "walkMeters": 350
+      }
+    },
+    "art-epiq": {
+      "listedAs": "ART Cinemas, Screen 6 (EPIQ)",
+      "widths": [
+        {
+          "ft": 57,
+          "source": "Hyderabad Theatres specs table, as listed in bada-screen",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 30.2,
+        "basis": "calculated"
+      },
+      "shape": "1.89:1",
+      "projector": "EPIQ 4K Laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "bada-screen PR #2 (abhishekSF/bada-screen), not merged yet",
+        "url": "https://github.com/abhishekSF/bada-screen/pull/2",
+        "checked": "2027-01-02"
+      },
+      "notes": [
+        "Management previously fixed a low volume level after it was flagged."
+      ],
+      "status": "reported",
+      "metro": null
+    },
+    "sudarshan": {
+      "listedAs": "Sudarshan 35MM, Sudarshan 35MM",
+      "widths": [
+        {
+          "ft": 55,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 23,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "aparna-sham-s3": {
+      "listedAs": "Aparna Cinemas Shamshabad, Screen 3",
+      "widths": [
+        {
+          "ft": 53.5,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 22.4,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "atrium-3": {
+      "listedAs": "PVR Atrium Mall, Audi 3",
+      "widths": [
+        {
+          "ft": 45,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 18.8,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K xenon",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "irrum-4dx": {
+      "listedAs": "PVR Irrum Manzil, Audi 1 (4DX)",
+      "widths": [
+        {
+          "ft": 50,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 20.9,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K xenon",
+      "audio": "Dolby 7.1",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "atrium-4": {
+      "listedAs": "PVR Atrium Mall, Audi 4",
+      "widths": [
+        {
+          "ft": 45,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 18.8,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K xenon",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "mythri-vimal": {
+      "listedAs": "Mythri Vimal 70MM, Vimal 70MM",
+      "widths": [
+        {
+          "ft": 70,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 29.3,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "inox-neck-s6": {
+      "listedAs": "INOX Sattva Necklace Mall, Screen 6",
+      "widths": [
+        {
+          "ft": 40,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 16.7,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "prasads-s3": {
+      "listedAs": "Prasads Multiplex, Screen 3",
+      "widths": [
+        {
+          "ft": 59.2,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 31.3,
+        "basis": "published"
+      },
+      "shape": "1.89:1",
+      "projector": "4K laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "inox-neck-s7": {
+      "listedAs": "INOX Sattva Necklace Mall, Screen 7",
+      "widths": [
+        {
+          "ft": 35,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 14.6,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "prasads-s5": {
+      "listedAs": "Prasads Multiplex, Screen 5",
+      "widths": [
+        {
+          "ft": 38,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 15.9,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K xenon",
+      "audio": "Dolby 7.1",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "amb-s5": {
+      "listedAs": "AMB Cinemas, Screen 5 (VIP)",
+      "widths": [
+        {
+          "ft": 33,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 17.4,
+        "basis": "calculated"
+      },
+      "shape": "1.90:1",
+      "projector": "4K laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "prasads-s1": {
+      "listedAs": "Prasads Multiplex, Screen 1",
+      "widths": [
+        {
+          "ft": 55,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 23,
+        "basis": "published"
+      },
+      "shape": "2.39:1",
+      "projector": "4K xenon",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "lakeshore-pxl": {
+      "listedAs": "PVR Lakeshore Mall, Audi 6 (PXL)",
+      "widths": [
+        {
+          "ft": 55,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 29.1,
+        "basis": "calculated"
+      },
+      "shape": "1.89:1",
+      "projector": "4K laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [
+        "The watch log calls this hall Audi 1. The specs table lists the PXL hall as Audi 6. The screen number is unresolved."
+      ],
+      "status": "reported",
+      "metro": null
+    },
+    "amb-hyderabad": {
+      "listedAs": "AMB Cinemas, Screen 1 (HDR by Barco)",
+      "widths": [
+        {
+          "ft": 60.3,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 25.2,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "Barco HDR",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [
+        "The published row may predate a later renovation, so treat it as the last listed size."
+      ],
+      "status": "reported",
+      "metro": null
+    },
+    "aaa-s3": {
+      "listedAs": "AAA Cinemas, Screen 3",
+      "widths": [
+        {
+          "ft": 53.3,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 22.3,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K laser",
+      "audio": "Dolby 7.1",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "amb-s7": {
+      "listedAs": "AMB Cinemas, Screen 7",
+      "widths": [
+        {
+          "ft": 33,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 13.8,
+        "basis": "calculated"
+      },
+      "shape": "2.39:1",
+      "projector": "4K laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "sandhya-70": {
+      "listedAs": "Sandhya 70MM, Sandhya 70MM",
+      "widths": [
+        {
+          "ft": 68,
+          "source": "Hyderabad Theatres specs table",
+          "url": "https://www.hyderabadtheatres.com/specs/",
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 24.6,
+        "basis": "calculated"
+      },
+      "shape": "2.76:1",
+      "projector": "4K xenon",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "Hyderabad Theatres specs table",
+        "url": "https://www.hyderabadtheatres.com/specs/",
+        "checked": "2026-11"
+      },
+      "notes": [],
+      "status": "reported",
+      "metro": null
+    },
+    "amb-bengaluru-dolby": {
+      "listedAs": "AMB Cinemas Kapali, Dolby Cinema",
+      "widths": [
+        {
+          "ft": 65,
+          "source": "Indian Express, 12 March 2026 (about 65 ft)",
+          "url": null,
+          "checked": "2026-11"
+        }
+      ],
+      "height": null,
+      "shape": null,
+      "projector": "Dolby Vision laser",
+      "audio": "Dolby Atmos",
+      "source": {
+        "name": "bada-screen catalogue",
+        "url": "https://github.com/abhishekSF/bada-screen",
+        "checked": "2026-11-13"
+      },
+      "notes": [
+        "No height is published, so the wall is not drawn."
+      ],
+      "status": "reported",
+      "metro": null
+    },
+    "pvr-vegas": {
+      "listedAs": "PVR Vegas Mall, IMAX",
+      "widths": [
+        {
+          "ft": 68.1,
+          "source": "TheatresDB, August 2026",
+          "url": null,
+          "checked": "2026-11"
+        }
+      ],
+      "height": {
+        "ft": 38.1,
+        "basis": "published"
+      },
+      "shape": "1.90:1",
+      "projector": "IMAX Xenon",
+      "audio": "IMAX 6-track",
+      "source": {
+        "name": "TheatresDB, August 2026, as cited by bada-screen",
+        "url": "https://github.com/abhishekSF/bada-screen",
+        "checked": "2026-11"
+      },
+      "notes": [
+        "68.1 × 38.1 ft is about 1.79:1, taller than a 1.90:1 frame. The height is shown as published, not corrected."
+      ],
+      "status": "reported",
+      "metro": null
+    },
+    "hyd-inox-odeon-s8": {
+      "listedAs": null,
+      "widths": [],
+      "height": null,
+      "shape": "2.39:1",
+      "projector": "2K Laser / ScreenX",
+      "audio": "DTS:X",
+      "source": {
+        "name": "First-person verification, December 2026, as recorded in bada-screen PR #2",
+        "url": null,
+        "checked": "2026-12"
+      },
+      "notes": [
+        "Width and height are unverified, so the hall is not drawn. The 2.39:1 shape is listed, and a shape alone gives no size.",
+        "Public listings that name Screen 8 say 2K laser and DTS:X and do not mention ScreenX.",
+        "One booking in the log describes this hall as 4K laser with Atmos."
+      ],
+      "status": "unverified",
+      "metro": {
+        "station": "Chikkadpally",
+        "walkMeters": 400
+      }
+    }
+  }
+}

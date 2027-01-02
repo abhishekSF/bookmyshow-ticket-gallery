@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+test-results/
+playwright-report/
+# Derived copy of data/screenings.public.json. Run `npm run db:seed-sql`.
+supabase/seed.sql
+supabase/.temp/
+supabase/.branches/

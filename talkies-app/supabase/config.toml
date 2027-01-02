@@ -1,0 +1,29 @@
+# Local development only. Hosted settings live in the Supabase dashboard.
+project_id = "talkies"
+
+[api]
+port = 54321
+schemas = ["public"]
+# Tables need an explicit grant, which 002_harden_rls.sql gives.
+auto_expose_new_tables = false
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**", "http://localhost:3001/**"]
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+max_frequency = "1s"
+
+[auth.rate_limit]
+email_sent = 100
